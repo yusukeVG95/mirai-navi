@@ -289,7 +289,7 @@ const OITA_URL = "https://www.pref.oita.jp/site/kyoiku/r09koukounyuushi.html";
 // フォーム設定「回答のコピーを送信＝常時」により送信者本人にもメールが届く）
 const EMAIL_FORM_BASE = "https://docs.google.com/forms/d/e/1FAIpQLSdt90bAIN0F9jggE10H7u9BZgFRDPLhdDkGVkIo3zt9oXecaQ/viewform";
 const EMAIL_FORM_ENTRY_SUMMARY = "entry.1970008572";
-const DATA_UPDATED = "2026-12-25"; // データを最後に更新した日（更新作業のたびに書き換える）
+const DATA_UPDATED = "2026-12-30"; // データを最後に更新した日（更新作業のたびに書き換える）
 const EMAIL_SUMMARY_MAX_LEN = 900; // 生テキストの上限（URLエンコード後は日本語で約7倍に増えるため、6000〜7000字程度に収まる設計）
 
 const SCHOOLS = [
@@ -329,9 +329,8 @@ const SCHOOLS = [
   {
     id:"kagoshima_minamiosumi", name:"鹿児島県立南大隅高等学校", pref:"鹿児島県", quota:"県外生徒募集（定員14名程度）",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査（南隅寮）", examDate:null, resultDate:null, cycle:null, yearLabel:"未確認",
-        note:"南隅寮への入寮審査の有無・内容は、本調査（学校サイト・募集要項PDF5種・Web検索）では確認できませんでした。南大隅町役場への直接確認を推奨します。",
-        sourceUrl:null, whereToCheck:"南大隅町役場（0994-24-3111）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"入寮関連（南大隅町営『南隅寮』）", examDate:null, resultDate:null, cycle:null, yearLabel:"未確認",
+        note:"南大隅高校サイト『南大隅高校生徒寮』ページ（2020-03-16公開）では、定員は男子16名・女子6名、寮費は月額50,000円（食費含む）。掲載時期が古いため、現在の空き・費用は要確認。令和9年度の入寮申込・審査の日程は、学校サイトと検索では確認できなかった（2026-12-30時点）。出願前に学校（0994-24-3155）または南大隅町役場（0994-24-3111）へ確認。", sourceUrl:"http://www.edu.pref.kagoshima.jp/sh/minamiosumi/docs/2020031600022/", whereToCheck:"南大隅高校サイト『南大隅高校生徒寮』ページ、または学校・南大隅町役場へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜（自己推薦方式）", examDate:"2027-02-02", resultDate:"2027-03-12", exclusive:true, cycle:"R9", applyStart:"2027-01-19", applyEnd:"2027-01-25",
         note:"南大隅高校『令和9年度 推薦入学者選抜募集要項【自己推薦方式】』（2026-11-27更新）で確定。学校推薦・自己推薦合わせて商業科募集定員の30％以内。県外生は自己推薦方式のみ出願可（県実施要綱）で様式19が必要。本校の体験入学や説明会等（個別対応含む）への参加が出願資格。出願1/19〜1/25正午必着、2/2 9時集合で作文・集団面接・プレゼンテーション（5分以内）、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後、合格者集合3/15 9:30（保護者同伴）。願書は学校へ電話で請求（0994-24-3155）。", sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/minamiosumi/docs/2026112600127/file_contents/02_R9SJ_Y.pdf", whereToCheck:"南大隅高校サイト『令和9年度 公立学校入学者選抜募集要項（南大隅高校）について』" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -442,8 +441,7 @@ const SCHOOLS = [
     id:"hokkaido_oketo", name:"北海道置戸高等学校", pref:"北海道", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮（博愛寮）", examDate:null, resultDate:null, cycle:null,
-        note:"独立した入寮審査制度は確認できず。入会金5万円（退寮時返金）。道外者は現地受検に加え、推薦面接日（2/9）にオンライン受検（面接）も選択可。",
-        sourceUrl:"https://www.oketo.hokkaido-c.ed.jp/nyusen_kaisetsu", whereToCheck:"学校サイト『北海道置戸高等学校入学者選抜について』ページ" },
+        note:"『置戸高校 受検生特設サイト』によると、博愛寮は2人部屋で収容定員80名、学校から約1,400m（徒歩約20分）、舎監が常駐。寮費には平日の朝夕食を含み、町から月12,000円の寮費補助がある。入会金50,000円は退寮時に返金。長期休業中は閉寮。入寮の申込期限・審査の記載は特設サイト・学校サイトとも見当たらない（2026-12-30確認）ため、出願前に学校（0157-52-3263）へ確認を。なお道外からの推薦受検で遠隔面接（2027-02-09 9:00）を希望する場合は、遠隔面接受検願を2027-01-21までに提出し、接続テストは2027-02-04 16:20（学校の遠隔面接実施要項）。", sourceUrl:"https://oketo-juken.com/", whereToCheck:"置戸高校 受検生特設サイト『寮について』／学校サイト『入学者選抜について』掲載の遠隔面接実施要項PDF（https://www.oketo.hokkaido-c.ed.jp/wysiwyg/file/download/1/702）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）", note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -457,8 +455,8 @@ const SCHOOLS = [
   {
     id:"kagoshima_kawanabe", name:"鹿児島県立川辺高等学校", pref:"鹿児島県", quota:"県外生徒募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査", examDate:null, resultDate:null, cycle:null,
-        note:"寄宿舎の入寮審査に関する情報は本調査では確認できず。学校（0993-56-1151）への直接確認を推奨。", sourceUrl:null, whereToCheck:"川辺高校（0993-56-1151）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"住居関連（下宿）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、住まいは寮ではなく個人宅での下宿（個室、学校まで徒歩10分、定員は女子1名・男子0名、食事は原則朝夕の2食）。費用は月60,000円が一例で、これを上限とする方向で検討中。申込時期・審査の有無は記載がなく未確認。出願前に学校（0993-56-1151）へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/7f4fdc37-386e-4ca3-89df-56cb53ac5dff", whereToCheck:"地域みらい留学の学校ページの住まい欄、または川辺高校（0993-56-1151）へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         note:"川辺高校『令和9年度 推薦入学者選抜募集要項』（2026-11-20掲載）で確定。推薦入学者数は学校推薦・自己推薦の合計8人（一定枠なし、学区外からの受検可）。県外生は自己推薦方式のみ出願可で様式19が必要。自己推薦は中3全教科の評定平均3.3以上が条件。出願1/19〜1/25正午必着、2/2 9時集合で作文（400字・50分）＋個人面接15分（自己PR3分以内含む）、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後（HP）・同日13:30合格者集合（保護者同伴）。", sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/kawanabe/docs/2026112000026/file_contents/02_R9_.pdf", whereToCheck:"県教育委員会サイトの令和9年度日程ページ／川辺高校サイト『入試情報』欄" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -649,10 +647,9 @@ const SCHOOLS = [
     id:"shiga_ika", name:"滋賀県立伊香高等学校", pref:"滋賀県", quota:"全国募集（木之本留学）",
     steps:[
       { type:"dorm", key:"dorm", label:"シェアハウス入居（木之本留学）", examDate:null, resultDate:null, cycle:null,
-        note:"寮ではなく、地域住民が『まち親』となるシェアハウス方式（木之本留学サポートの会が支援）。令和8年度から全国募集を開始した新しい体制のため、出願と別枠の選考面接・必要書類は本調査では確認できず。",
-        sourceUrl:"https://www.ika-h.shiga-ec.ed.jp/junior-high/kinomoto-ryugaku/", whereToCheck:"学校サイト『木之本留学』ページ" },
+        note:"寮ではなく、地域住民が『まち親』となるシェアハウス方式。住まいは『木之本留学サポートの会』が学校周辺で紹介し、食事の提供（生徒数により回数は変動）と見守りも行う。出願に必要な身元引受人を県内で頼めない場合は、①体験入学等で伊香高校を訪問し『森の探究科』の概要説明を聞く、②サポートの会のオンライン個別相談（11月頃から順次、①の参加者に案内）で説明を聞く、の両方を満たすと同会から紹介を受けられる。身元引受人の依頼書類は伊香高校を通じて同会と取り交わし、県教委へ特別事情による出願許可を申請、1月中旬頃に許可書を受け取って出願（1/22・1/25）する流れ。住まいだけの選考面接や申込期限、費用は公表資料に記載がない（2026-12-30時点）。未相談の場合は至急、伊香高校教頭（0749-82-4141）へ連絡。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16956/20261022124409.pdf", whereToCheck:"滋賀県教委『滋賀県で全国募集を行う高等学校』ページの『木之本留学サポートの会（伊香高校全国募集）』PDF、学校サイト『木之本留学』ページ（https://www.ika-h.shiga-ec.ed.jp/junior-high/kinomoto-ryugaku/）" },
       { type:"exam", key:"zenkoku", label:"全国募集（学校独自型選抜・中学校長推薦）", applyStart:"2027-01-22", applyEnd:"2027-01-25", examDate:"2027-01-30 13:00", resultDate:"2027-02-04", exclusive:true, cycle:"R9",
-        note:"森の探究科の学校独自型選抜（20人）のうち全国募集枠5名以内。出願は1/22（金）・1/25（月）の9:00〜16:00に中学校長を経て高校へ書類提出（Web出願は用いない。郵送は両日必着）。出願日までに滋賀県内の身元引受人を定め『特別事情による出願許可』を受けておく必要がある。他の公立高校との併願不可。検査は1/30（土）13:00〜面接（個人）・作文（1題）で学力検査なし（配点：個人調査報告書800点・面接100点・作文100点）。追検査は2/3（申請は2/1午後3時まで）。2/4に中学校を通じて入学許可予定者通知書を交付（発表に代える）。推薦要件は体育的・文化的活動や生徒会・地域ボランティア等の実績があり、自然環境・森林・エネルギー分野の学習に興味関心を持つ者など。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16947/20260907215036.pdf", whereToCheck:"滋賀県教育委員会『令和9年度滋賀県立高等学校入学者選抜要項』Ⅳ第2（p.20-21）、『R9伊香高等学校入学者選抜概要』（https://www.pref.shiga.lg.jp/documents/16956/20261022124248.pdf）" },
+        note:"森の探究科の学校独自型選抜（20人）のうち全国募集枠5名以内。出願は1/22（金）・1/25（月）の9:00〜16:00に中学校長を経て高校へ書類提出（Web出願は用いない。郵送は両日必着）。出願日までに滋賀県内の身元引受人を定め『特別事情による出願許可』を受けておく必要がある。他の公立高校との併願不可。検査は1/30（土）で、12:40までに集合（セミナーハウスで受付、上履き持参）、13:30〜14:10作文、14:25〜面接（個人）。学力検査なし（配点：個人調査報告書800点・面接100点・作文100点）。追検査は2/3（申請は2/1午後3時まで）。2/4に中学校を通じて入学許可予定者通知書を交付（発表に代える）。推薦要件は体育的・文化的活動や生徒会・地域ボランティア等の実績があり、自然環境・森林・エネルギー分野の学習に興味関心を持つ者など。当日の持ち物・注意は学校が2026-12-25に公開した『受検上の注意事項』を確認。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16947/20260907215036.pdf", whereToCheck:"滋賀県教育委員会『令和9年度滋賀県立高等学校入学者選抜要項』Ⅳ第2（p.20-21）、『R9伊香高等学校入学者選抜概要』（https://www.pref.shiga.lg.jp/documents/16956/20261022124248.pdf）、伊香高校『入試情報』ページの全国募集『受検上の注意』PDF（https://www.ika-h.shiga-ec.ed.jp/junior-high/admission/）" },
       { type:"exam", key:"ichiji", label:"一次募集（学校独自型選抜・一般型選抜）", applyStart:"2027-01-28 9:00", applyEnd:"2027-02-09 12:00", examDate:"2027-03-03〜04", resultDate:"2027-03-11", cycle:"R9",
         note:"県内向けの一次募集（学校独自型選抜は中学校長推薦15人：面接・作文＋学力検査、一般型選抜20人：学力検査＋個人調査報告書）。3/3学力検査、3/4学校独自検査。出願変更は2/10〜2/17（正午締切）。追検査は3/7〜3/8。入学許可予定者発表は3/11。県外から出願する場合は県教委（高校教育課）の特別出願許可が必要。全国募集枠（5名以内）は1/30の全国募集検査で別に選抜。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16947/20260907215036.pdf", whereToCheck:"滋賀県教育委員会『令和9年度滋賀県立高等学校入学者選抜要項』日程表・Ⅰ第1" },
       { type:"exam", key:"niji", label:"二次募集", applyStart:"2027-03-12 9:00", applyEnd:"2027-03-15 12:00", examDate:"2027-03-17 14:00", resultDate:"2027-03-19", cycle:"R9",
@@ -697,12 +694,11 @@ const SCHOOLS = [
     id:"okayama_wake", name:"岡山県立和気閑谷高等学校", pref:"岡山県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮審査（町営寮・地域学習交流センター）", examDate:null, resultDate:null, cycle:null,
-        note:"町主催の別枠選考（面談等）の情報は学校サイト・和気町サイトいずれにも見当たらず未確認。和気町教育委員会への確認を推奨。",
-        sourceUrl:"https://www.wakesizu.okayama-c.ed.jp/wp/entrance_examination_information", whereToCheck:"学校サイト『令和8年度入学者選抜について』欄（寮選考の記載なし）" },
+        note:"町主催の別枠選考（面談等）や、寮の申込方法・時期・費用の情報は、学校サイトの入試情報ページと県教委の全国募集資料に見当たらず未確認（2026-12-30時点）。全国募集の出願には原則として県内の身元引受人が必要で、見つけるのが難しい場合は早めに志願校へ相談するよう県教委が案内している。寮の空きとあわせて学校（0869-93-1188）または和気町教育委員会へ確認。", sourceUrl:"https://www.wakesizu.okayama-c.ed.jp/wp/entrance_examination_information", whereToCheck:"学校サイト『入試情報』ページ（寮選考の記載なし）、岡山県教委『全国募集を利用して岡山県立高校の受検を考えている皆さんへ』PDF（https://www.pref.okayama.lg.jp/uploaded/life/1054588_10218871_misc.pdf）" },
       { type:"exam", key:"tokubetsu", label:"特別入学者選抜", applyStart:"2027-01-26", applyEnd:"2027-01-28 正午", examDate:"2027-02-09〜10", resultDate:"2027-03-17", exclusive:true, cycle:"R9",
-        note:"選抜結果通知は2/18、追検査は2/19。正式な合格者発表は一般入学者選抜と同じ3/17。", sourceUrl:"https://drive.google.com/file/d/1iKquGSmMP2B_hV0OAuzyW9brsFRdeRTJ/view", whereToCheck:"岡山県公表プレスリリースPDF『令和9年度岡山県立高等学校入学者選抜日程について』" },
+        note:"県教委の令和9年度実施大要による。学力検査2/9、面接・選択実施検査は2/9・2/10（いずれか1日の場合あり）、選抜結果の通知2/18。正式な合格者発表は一般入学者選抜と同じ3/17。特別入学者選抜の追検査（2/19）は一部の学校・科だけで、和気閑谷高校は対象に含まれない。全国募集（普通科・キャリア探求科）で受検する場合は、出願の前に全国募集出願関係書類を1月中旬（予定）に提出する。提出期間の確定日は県教委の実施要項または学校（0869-93-1188）で確認。", sourceUrl:"https://www.pref.okayama.lg.jp/uploaded/life/1054574_10218771_misc.pdf", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・全国募集）、『全国募集を利用して岡山県立高校の受検を考えている皆さんへ』PDF（https://www.pref.okayama.lg.jp/uploaded/life/1054588_10218871_misc.pdf）" },
       { type:"exam", key:"ippan", label:"一般入学者選抜", applyStart:"2027-02-24", applyEnd:"2027-02-26 正午", examDate:"2027-03-09〜10", resultDate:"2027-03-17", cycle:"R9",
-        note:"追検査は3/17（合格発表と同日）。", sourceUrl:"https://drive.google.com/file/d/1iKquGSmMP2B_hV0OAuzyW9brsFRdeRTJ/view", whereToCheck:"同上PDF" },
+        note:"県教委の令和9年度実施大要による。学力検査3/9、面接3/10、合格発表3/17。追検査は3/17（合格発表と同日）。全国募集は、特別入学者選抜で科の全国募集の募集人員が満たなかった場合に実施され、出願関係書類の提出は1月中旬〜2月上旬（予定）。", sourceUrl:"https://www.pref.okayama.lg.jp/uploaded/life/1054574_10218771_misc.pdf", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（一般入学者選抜・全国募集）" },
       { type:"exam", key:"niji", label:"第2次募集", examDate:"2027-03-23", cycle:"R9", applyStart:"2027-03-18", applyEnd:"2027-03-19 正午", resultDate:"2027-03-23",
         note:"欠員を生じた学校・科・コースのみ実施（実施校・募集人員は2027-03-17 9:30頃に県高校魅力化推進室HPで公表）。出願は3/18〜3/19（9:00〜16:30、最終日は正午まで。志願者情報等登録は3/17 9:00〜3/19正午）。面接は3/23（9:30集合・志願校）。選抜結果は3/23以降に中学校長を通じて本人に通知（一斉発表ではない）。出願資格は原則、公立高校一般入学者選抜を受検し県内公私立いずれの高校にも合格していない者。なお令和9年度実施要項では、全国募集（県外生枠）としての第2次募集は「実施しない」とされている。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" }
     ],
@@ -720,10 +716,9 @@ const SCHOOLS = [
         note:"県教委『令和9年度茨城県立高等学校（全日制・定時制）入学者選抜実施細則』（2026-09）で確認：欠員補充は第2次募集に代わる手続で、『第2希望校の対象校』のうち3/11の合格発表後もなお合格者が募集定員に満たない学科のみで実施（全校で実施するとは限らない）。Web出願の志願者情報入力・手数料納付は2027-03-11 9時〜3/12正午、受検票交付は3/15 15時まで、検査（個別面接。調査書と面接で選抜）は3/16、合格者には原則3/16に中学校経由で合格通知書を交付。3/11の合格発表時点で公立高校の合格者は出願不可。郵送出願は対象外。", sourceUrl:"https://kyoiku.pref.ibaraki.jp/wp-content/uploads/2026/07/R9_HS_leaflet.pdf", whereToCheck:"茨城県教委『令和9年度茨城県立高等学校入学者選抜のご案内』リーフレット（欠員補充）／実施細則" }
     ],
     events:[
-      { date:"2026-10-13〜2026-12-25", label:"行きたい高校がまだ決まっていなくても大丈夫！ 元大手塾塾長のコーディネーターに、高校選びを相談してみませんか？", format:"オンライン", applyUrl:"https://c-mirai.jp/events/035a992f-edbd-42e9-abdc-702a11d56f43", note:"期間内に随時・複数日開催" },
       { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/a334c662-5daf-4e91-b43e-dddbdebeb398", where:"c-mirai.jp イベント一覧（2026-12-16時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/a334c662-5daf-4e91-b43e-dddbdebeb398", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"aomori_ajigasawa", name:"青森県立鰺ヶ沢高等学校", pref:"青森県", quota:"特色化選抜・一般選抜",
@@ -763,7 +758,7 @@ const SCHOOLS = [
     id:"iwate_numakunai", name:"岩手県立沼宮内高等学校", pref:"岩手県", quota:"いわて留学",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（寮定員：令和9年度男子5名・女子2名）", examDate:null, resultDate:null, cycle:null,
-        note:"令和9年度いわて留学概要：住居は岩手町の寮または下宿。食事は平日朝夕2食（昼は学校給食）・土日祝3食、通学は自転車約5分または徒歩約15分。費用は毎月約4万円（食費・光熱費込、平日の給食費年13,500円は別）。急病時はハウスマスター（管理人）・町・学校が連携。入寮専用の審査・面接・必要書類の記載は概要・学校サイト・岩手町サイトのいずれにもなく未確認（岩手町の『下宿先を募集しています』ページは下宿先の登録制度で、生徒向け審査ではない）。", sourceUrl:"https://town.iwate.iwate.jp/town/towninfo/chugakko-list-2/", whereToCheck:"岩手町サイト『沼宮内高等学校 県外からの入学生徒の下宿先を募集しています』ページ" },
+        note:"沼宮内高校『令和９年度入学者選抜「いわて留学」（県外募集）について』と令和9年度いわて留学概要による。住居は岩手町の寮または下宿。食事は平日朝夕2食（昼は学校給食）・土日祝3食、通学は自転車約5分または徒歩約15分。費用は毎月約4万円（食費・光熱費込、平日の給食費年約13,500円は別）。急病時はハウスマスター（管理人）・町・学校が連携。入寮専用の申込期限・審査・面接・必要書類の記載は、学校の案内PDF・概要・岩手町サイトのいずれにも見当たらない（2026-12-30確認）。いわて留学の出願前に必要な学校見学（居住環境の説明を含む）の際に、寮の手続きも学校へ確認する。問い合わせ：沼宮内高校 0195-62-2388。", sourceUrl:"https://nkn-hs.note.jp/n/ncbb28a3aa966", whereToCheck:"沼宮内高校公式note『【沼高】「いわて留学」（県外募集）情報』掲載のPDF（4 入学後の居住環境等について）／『令和9年度いわて留学概要』沼宮内高校PDF（https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/091/434/r9_11.pdf）" },
       { type:"exam", key:"iwateryugaku", label:"いわて留学（県外募集枠）検査", examDate:"2027-01-26", resultDate:"2027-02-02", applyEnd:"2027-01-18 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-13",
         sourceUrl:"https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/462/r9_youkou.pdf", whereToCheck:"岩手県教委『令和9年度岩手県立高等学校入学者選抜実施要項』（事務処理日程表・Ⅷいわて留学）と『令和9年度いわて留学概要』沼宮内高校PDF（https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/091/434/r9_11.pdf）", note:"令和9年度『いわて留学』（地域ふるさと振興校）：出願1/13〜1/18（休日除く・最終日正午締切、中学校長を通じて提出）、志願者数発表1/20、検査1/26（13:00集合、面接終了者から随時終了・最終16:00）、合格通知書は2/2までに中学校へ送付（必着）・合格者数発表2/2。正式な合格者発表は一次募集と同じ3/15 15:00。募集定員8名。選抜は調査書100・志願理由書50・個人面接100（約15分）の計250点。出願前に志願者本人と保護者の学校見学（学習・居住環境の説明受講）が必須。他の公立高校との併願不可。" },
       { type:"exam", key:"ichiji", label:"一次募集（一般＋特色、令和7年度より統合）", examDate:"2027-03-04〜05", resultDate:"2027-03-15", cycle:"R9", applyStart:"2027-02-03", applyEnd:"2027-02-09 16:00",
@@ -853,7 +848,7 @@ const SCHOOLS = [
     id:"fukushima_kawamata", name:"福島県立川俣高等学校", pref:"福島県", quota:"前期選抜・連携型選抜・後期選抜",
     steps:[
       { type:"dorm", key:"dorm", label:"学生寮の入寮申込（川俣町、目安は12月上旬まで・出願資格確認申請の前に必要）", examDate:null, resultDate:null, cycle:null,
-        note:"川俣高校サイト掲載の『学区外からの進学の流れ』による（日付の明記はなく時期の目安のみ）。①秋までに学校・学生寮を見学、②12月上旬までに川俣町へ入寮申込（町長が身元引受人となる）、③1月下旬までに出願資格申請、④2月上旬WEB出願、⑤3月上旬受験、⑥3月中旬合格、⑦3月下旬に入寮説明会、⑧4月上旬入寮。入寮申込の目安時期は過ぎているため、これから希望する場合は至急、町へ確認する。町の学生寮の令和9年度募集要項（申込期限日・面接日・費用）は2026-12-25時点の調査で見つからず未確認。c-mirai.jpの学校ページでは令和9年度から新学生寮に移行し定員増と案内。問合せは川俣町役場学校教育課（024-566-2111）、川俣高校（024-566-2121）。", sourceUrl:"https://kawamata-h.fcs.ed.jp/file/3489", whereToCheck:"川俣高校サイト『受験生の皆様へ』の『学区外から進学までの流れ』PDF" },
+        note:"川俣高校サイト掲載の『学区外からの進学の流れ』による（日付の明記はなく時期の目安のみ）。①秋までに学校・学生寮を見学、②12月上旬までに川俣町へ入寮申込（町長が身元引受人となる）、③1月下旬までに出願資格申請、④2月上旬WEB出願、⑤3月上旬受験、⑥3月中旬合格、⑦3月下旬に入寮説明会、⑧4月上旬入寮。入寮申込の目安時期は過ぎているため、これから希望する場合は至急、町へ確認する。町の学生寮の令和9年度募集要項（申込期限日・面接日）は2026-12-30時点の調査でも見つからず未確認。町の条例（令和6年12月施行）では、入寮できるのは町外出身の川俣高校生で遠距離のため通学が困難と教育委員会が認めた者とされ、あらかじめ教育委員会の許可が必要、使用料は1名あたり月30,000円、定員6名。ただしc-mirai.jpの学校ページでは令和9年度から新学生寮に移行し定員増と案内されており、令和9年度の定員・費用は町へ要確認。問合せは川俣町役場学校教育課（024-566-2111）、川俣高校（024-566-2121）。", sourceUrl:"https://kawamata-h.fcs.ed.jp/file/3489", whereToCheck:"川俣高校サイト『受験生の皆様へ』の『学区外から進学までの流れ』PDF／川俣町学生寮設置及び管理に関する条例（https://www1.g-reiki.net/kawamata/reiki_honbun/c519RG00001405.html）" },
       { type:"exam", key:"zenki", label:"前期選抜・連携型選抜", applyStart:"2027-01-25", applyEnd:"2027-02-04", examDate:"2027-03-03〜04", resultDate:"2027-03-15", exclusive:true, cycle:"R9",
         note:"令和9年度川俣高校前期選抜募集要項による。【県外生は出願前に『出願資格確認申請』が必要】申請期間は2026-11-16 9時〜2027-01-29 16時（12/29〜1/3を除く）、中学校長を経由して川俣高校へ提出（川俣町長が身元引受人と認められた場合、住民票の写しは町が学校へ提出）。出願（WEB出願システム、志願者申請）は1/25 9時〜2/4正午。出願先変更（志願者申請）は2/8 9時〜2/10 10時。受験票は2/17 9時以降に印刷。学力検査（5教科）3/3、一般面接・特色面接3/4。追検査は学力検査3/9・面接3/10。合格者発表は3/15 13時。普通科40名、特色選抜は40％程度（特色・一般の併願可）。", sourceUrl:"https://kawamata-h.fcs.ed.jp/file/3638", whereToCheck:"川俣高校サイト『受験生の皆様へ』の令和9年度前期選抜募集要項PDF／福島県教育委員会「令和9年度入学者選抜に関すること」" },
       { type:"exam", key:"kouki", label:"後期選抜", applyStart:"2027-03-16", applyEnd:"2027-03-17", examDate:"2027-03-23", resultDate:"2027-03-24", cycle:"R9",
@@ -867,8 +862,8 @@ const SCHOOLS = [
   {
     id:"fukushima_tadami", name:"福島県立只見高等学校", pref:"福島県", quota:"山村教育留学（前期選抜・後期選抜）",
     steps:[
-      { type:"dorm", key:"sanson", label:"只見町山村教育留学制度 認定審査（出願前に必須）", applyStart:"2026-10-13", applyEnd:"2026-10-30 午後5時必着", examDate:"2026-11-21（予備日11-22）", cycle:"R9",
-        note:"令和9年度只見町山村教育留学生認定選考（I期、受付終了）。町公式ページ『令和９年度只見町山村教育留学生認定選考について』で申込は2026-10-13〜10-30 午後5時必着（在籍中学校から只見町教育委員会 山村教育留学生担当宛に郵送）、提出書類は応募申込書・同別紙（本人・保護者記入）と学業成績等証明書（在籍中学校記入）。選考（面接）11/21（予備日11/22）・認定11月下旬、II期は申込2026年12月・選考（面接）2027年1月・認定1月下旬の予定（出典：c-mirai.jp 只見高校ページ。町の公式資料で要確認）。2026-12-25時点でも、町公式サイトの山村教育留学お知らせ一覧と新着情報（12/24掲載分まで）に令和9年度II期募集の記事は見当たらない（参考：前年度は2025-12-01に『令和8年度 II期募集について』を掲載し、申込は2025-12-08〜12-19 午後5時必着だった）。II期を検討する場合は、実施の有無を含めて至急、町教委へ確認。認定後に高校入試（前期/後期）に進む2段階方式。問い合わせ：只見町教育委員会 子ども未来係 0241-82-5320。", sourceUrl:"https://www.town.tadami.lg.jp/sanson/", whereToCheck:"只見町公式サイト『山村教育留学』お知らせ一覧（令和9年度II期募集の掲載有無）／c-mirai.jp 只見高校ページ『山村教育留学生募集について』" },
+      { type:"dorm", key:"sanson", label:"只見町山村教育留学制度 認定審査（出願前に必須／日付はⅡ期）", applyStart:"2026-12-07", applyEnd:"2026-12-18 午後5時必着（Ⅱ期）", examDate:"2027-01-09（Ⅱ期面接）", cycle:"R9", resultDate:"2027-01-20 まで（Ⅱ期・中学校長を通じて連絡）",
+        note:"只見町『令和９年度 Ⅱ期只見町山村教育留学生募集要項』による。【Ⅱ期】募集定員10名、申込期間2026-12-07（月）〜12-18（金）午後5時必着（受付終了）、面接日2027-01-09（土。詳細は後日連絡）、認定結果は2027-01-20までに在学（出身）中学校長を通じて連絡。【Ⅰ期（終了）】募集定員は上限20名、申込2026-10-13〜10-30午後5時必着、面接11/21（予備日11/22）、認定結果は12/10までに連絡。申込資格は只見高校への出願資格を満たし同校を受験する者。申込は中学校長から只見町教育委員会へ郵送または持参、書類は応募申込書・同別紙・学業成績等証明書。選考は書類選考と面接等。留学生には町営の寮（奥会津学習センター）への入寮が認められる。認定後に只見高校の入学者選抜（3月）を受検し、合格者が山村教育留学生として最終決定される。Ⅲ期など追加募集の案内は2026-12-30時点で町の募集ページに見当たらない。問い合わせ：只見町教育委員会 子ども未来係 0241-82-5320。", sourceUrl:"https://www.town.tadami.lg.jp/sanson/2026/12/01/47d96204d38df7089591c654a2bcf4f2_2.pdf", whereToCheck:"只見町公式サイト『募集要項・応募書類』ページ（https://www.town.tadami.lg.jp/sanson/application.html）のⅡ期募集要項PDF／Ⅰ期募集要項PDF（https://www.town.tadami.lg.jp/sanson/2026/09/18/e6592ae06956c16b90240bd64936bacd.pdf）" },
       { type:"exam", key:"zenki", label:"前期選抜", applyStart:"2027-01-25", applyEnd:"2027-02-04", examDate:"2027-03-03〜04", resultDate:"2027-03-15", exclusive:true, cycle:"R9",
         sourceUrl:"https://tadami-h.fcs.ed.jp/file/2242", whereToCheck:"只見高校サイト『入試情報』の令和9年度前期選抜募集要項PDF／福島県教育委員会「令和9年度入学者選抜に関すること」", note:"令和9年度只見高校前期選抜募集要項による。【県外生は出願前に『出願資格確認申請』が必要】申請期間は2026-11-16 9時〜2027-01-29 16時（12/29〜1/3を除く）、中学校長を経由して只見高校へ提出。出願（WEB出願システム、志願者申請）は1/25 9時〜2/4正午。出願先変更（志願者申請）は2/8 9時〜2/10 10時。受験票は2/17 9時以降に印刷。学力検査（5教科）3/3、特色面接・一般面接3/4。追検査等は3/9。合格者発表は3/15 13時。普通科40名、特色選抜は20％（特色・一般の併願可）。只見高校は山村教育留学の認定後に出願する2段階方式。" },
       { type:"exam", key:"kouki", label:"後期選抜", applyStart:"2027-03-16", applyEnd:"2027-03-17", examDate:"2027-03-23", resultDate:"2027-03-24", cycle:"R9",
@@ -913,8 +908,7 @@ const SCHOOLS = [
     id:"nagano_komorogijuku", name:"長野県小諸義塾高等学校（音楽科）", pref:"長野県", quota:"前期選抜（自己推薦型）・後期選抜（一般）",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（音楽科専用の民間寮『レガート音楽寮』『ドリームハイツ』）", examDate:null, resultDate:null, cycle:null,
-        note:"出願とは別に各寮へ直接申込・契約が必要とみられるが、審査の有無・時期は未確認。学校サイトQ&Aにも記載なし。",
-        sourceUrl:"https://www.komorogijuku-hs.ed.jp/qa", whereToCheck:"学校サイトQ&Aページ、または各寮（レガート0267-22-1785／ドリームハイツ0267-22-0517）へ電話確認" },
+        note:"学校サイト『学生寮情報』ページと掲載資料による：『レガート音楽寮』は全16室・防音設備あり、家賃月41,000円、共益費30,000円（3年分）、夕食は希望者に1食450円で提供（休校日は原則なし）。『ドリームハイツ』は6室・防音ピアノ室あり、学校まで徒歩9分、家賃月43,000円、敷金・礼金不要、電気・ガス・水道料金は自己負担、自炊可。いずれも申込方法・申込時期・選考の有無は記載がなく未確認（2026-12-30時点）。レガートの資料は2025年9月掲載のため、令和9年度の費用と空室は各寮へ確認。", sourceUrl:"https://www.komorogijuku-hs.ed.jp/music-tokusetsu/dormitory", whereToCheck:"小諸義塾高校 音楽科特設ページ『学生寮情報』（各寮の資料PDFと連絡先を掲載。レガート0267-22-1785／ドリームハイツ0267-22-0517）" },
       { type:"exam", key:"zenki", label:"前期選抜（自己推薦型）", applyStart:"2027-01-29", applyEnd:"2027-02-02 正午", examDate:"2027-02-08", resultDate:"2027-02-17", exclusive:true, cycle:"R9",
         note:"長野県内統一日程。県外から志願する場合は、出願前に在籍中学校長を通じて『志願承認申請』（ながの電子申請サービス）が必要で、申請期間は2026-11-24〜2027-01-13 17時（『県外からの受検要項』。音楽科は県外志願の対象学科。志願承認願・保護者の誓約書・在籍校長の副申書など）。承認されると長野県以外の公立高校には志願できない。県教委『令和9年度学校別実施内容一覧』によると、音楽科の前期選抜は募集枠90％。受検型A（基礎学力があり音楽の適性と優れた能力を持ち、大学等への進学を希望）または受検型B（十分な基礎学力があり音楽への意欲と適性を持つ）のいずれかで出願。個人面接（5分程度：志願理由・入学後の抱負・将来の希望・中学校での活動等）と実技検査（受検型A：基礎楽典・聴音・コールユーブンゲン・専攻実技・共通ピアノ／受検型B：専攻実技。時間は受検者数により決定）。", sourceUrl:"https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/shiken/ko/r9/r9konyushi.html", whereToCheck:"長野県教委『令和９年度長野県立高等学校入学者選抜日程』PDF、『県外からの受検要項』PDF（https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/shiken/ko/r9/documents/r9kengaiyoko.pdf）" },
       { type:"exam", key:"kouki", label:"後期選抜（一般）", applyStart:"2027-02-24", applyEnd:"2027-02-26 正午", examDate:"2027-03-09", resultDate:"2027-03-18", cycle:"R9",
@@ -939,11 +933,10 @@ const SCHOOLS = [
   {
     id:"tottori_iwami", name:"鳥取県立岩美高等学校", pref:"鳥取県", quota:"特色選抜・一般選抜",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（一人暮らし・調整中）", examDate:null, resultDate:null, cycle:null,
-        note:"寮ではなく下宿的な一人暮らし形態とみられ、c-mirai.jp上は『現在調整中』表記。入寮（下宿）審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/31be9d30-1842-472c-b229-9c9bc5535995", whereToCheck:"学校ページ『居住タイプ』欄" },
+      { type:"dorm", key:"dorm", label:"住居関連（学校運営協議会が運営する学生寮）", examDate:null, resultDate:null, cycle:null,
+        note:"岩美高校の学校運営協議会が運営する学生寮（岩美町岩井）がある。学校が2026-10-19に公開した学生寮管理人の募集要項で確認（任用は2026-11-09〜2027-03-31、翌年度も業務が続く場合は更新あり）。令和9年度入学者の受入れ・定員・寮費・入寮の申込方法や時期は公表されていない（2026-12-30時点）。学校（0857-72-0474）へ確認。", sourceUrl:"https://www.torikyo.ed.jp/iwami-h/file/15012", whereToCheck:"岩美高校サイトのお知らせ『学生寮管理人募集』の募集要項PDF、地域みらい留学の学校ページ『居住タイプ』欄（https://c-mirai.jp/schools/31be9d30-1842-472c-b229-9c9bc5535995）" },
       { type:"exam", key:"tokushoku", label:"特色選抜", examDate:"2027-02-02", resultDate:"2027-02-09", applyEnd:"2027-01-26 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-25",
-        note:"募集人数（普通科76名・県外上限なし）。令和9年度の日程は鳥取県教委『令和9年度入学者選抜方針』で確定。", sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF" },
+        note:"岩美高校『令和9年度特色入学者選抜実施要項』による：普通科38人以内。出願は1/25（月）9:00〜16:30、1/26（火）9:00〜正午（郵送は書留で1/21までの消印有効）。県外からの志願者は県外志願者出願届（様式第30号）もあわせて提出。検査は2/2（火）8:45までに集合、9:20〜10:10作文（600字以内）、10:20〜個人面接。結果は2/9正午までに中学校長へ通知。", sourceUrl:"https://www.torikyo.ed.jp/iwami-h/file/15085", whereToCheck:"岩美高校『令和9年度特色入学者選抜実施要項』PDF、鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF（https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf）" },
       { type:"exam", key:"ippan", label:"一般選抜", examDate:"2027-03-04〜05", resultDate:"2027-03-15", applyEnd:"2027-02-17 正午", cycle:"R9", applyStart:"2027-02-15",
         note:"追検査は2027-03-10。", sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"同上" },
       { type:"exam", key:"saibo", label:"再募集", applyStart:"2027-03-18", applyEnd:"2027-03-19 正午", examDate:"2027-03-25", resultDate:"2027-03-26", cycle:"R9",
@@ -956,8 +949,7 @@ const SCHOOLS = [
     id:"tottori_chizunorin", name:"鳥取県立智頭農林高等学校", pref:"鳥取県", quota:"特色選抜・一般選抜",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（個室、男女各3名定員）", examDate:null, resultDate:null, cycle:null,
-        note:"ハウスマスター常駐。智頭町が別途『選考会』を行う可能性があるが、学校固有の入寮審査の実施時期・必要書類は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/ca373859-0fa5-4c29-a3b2-53aff5358429", whereToCheck:"学校ページ『居住タイプ』欄" },
+        note:"ハウスマスター常駐。智頭町が別途『選考会』を行う可能性があるが、入寮審査の実施時期・必要書類は未確認。学校サイトの『中学生のみなさんへ』ページ、『令和9年度学校案内』、県の『鳥取ふるさと留学』学校紹介のいずれにも寮の記載がない（2026-12-30確認）。学校（0858-75-0655）へ確認。", sourceUrl:"https://c-mirai.jp/schools/ca373859-0fa5-4c29-a3b2-53aff5358429", whereToCheck:"学校ページ『居住タイプ』欄" },
       { type:"exam", key:"tokushoku", label:"特色選抜", applyStart:"2027-01-25", applyEnd:"2027-01-26 正午", examDate:"2027-02-02", resultDate:"2027-02-09", exclusive:true, cycle:"R9",
         note:"募集4名程度（地域創生類等）。令和9年度の日程は鳥取県教委『令和9年度入学者選抜方針』で確定。", sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-15", applyEnd:"2027-02-17 正午", examDate:"2027-03-04〜05", resultDate:"2027-03-15", cycle:"R9",
@@ -972,7 +964,7 @@ const SCHOOLS = [
     id:"tokushima_ikeda", name:"徳島県立池田高等学校", pref:"徳島県", quota:"育成型選抜・一般選抜・第2次募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（三好池田寮／三好寮）", examDate:null, resultDate:null, cycle:null,
-        note:"三好池田寮（2025年完成・個室、愛称ミライケ）・三好寮（集団部屋）の2寮。在籍中学校を通じて入舎選考願書等を提出し、応募多数の場合は入舎できない場合あり。令和9年度の舎生募集要項は2026-12-25時点で学校サイト『舎生募集について』『三好池田寮』ページに未掲載（掲載は令和8年度分のみ。令和8年度三好寮の応募書類提出期限は2026-03-06必着）。詳細な審査基準は未確認。問い合わせは三好寮（0883-78-2233）、三好池田寮（0883-87-8080）。", sourceUrl:"https://ikeda-hs.tokushima-ec.ed.jp/Recruitingdormitorystudents", whereToCheck:"池田高校サイト『舎生募集について』ページ（https://ikeda-hs.tokushima-ec.ed.jp/Recruitingdormitorystudents）と『三好池田寮』ページ（https://ikeda-hs.tokushima-ec.ed.jp/MiyoshiIkedaDormitory）" },
+        note:"三好池田寮（2025年完成・個室、愛称ミライケ）・三好寮（集団部屋）の2寮。徳島県『県立高等学校総合寄宿舎について』によると、例年、応募書類は1月中旬に各寮のホームページからダウンロードでき、願書受付の締切は3月中旬（年度により多少変更あり）。在籍中学校を通じて提出し、応募多数の場合は入舎できない場合あり。令和9年度の舎生募集要項は2026-12-30時点で学校サイト『舎生募集について』『三好池田寮』ページに未掲載（掲載は令和8年度分のみ。令和8年度三好寮の応募書類提出期限は2026-03-06必着）。同ページによると令和9年度から寄宿舎使用料は月額2,800円から5,600円に、個室の利用料は3,500円から7,000円に上がる。問い合わせは三好寮（0883-78-2233）、三好池田寮（0883-87-8080）。", sourceUrl:"https://ikeda-hs.tokushima-ec.ed.jp/Recruitingdormitorystudents", whereToCheck:"池田高校サイト『舎生募集について』ページ（https://ikeda-hs.tokushima-ec.ed.jp/Recruitingdormitorystudents）と『三好池田寮』ページ（https://ikeda-hs.tokushima-ec.ed.jp/MiyoshiIkedaDormitory）を1月中旬以降に確認。例年の流れは徳島県サイト（https://www.pref.tokushima.lg.jp/ippannokata/kyoiku/gakkokyoiku/5043121/）" },
       { type:"exam", key:"ikusei", label:"育成型選抜", applyStart:"2027-01-20", applyEnd:"2027-01-21", examDate:"2027-02-02", resultDate:"2027-02-06", exclusive:true, cycle:"R9",
         sourceUrl:"https://nyuushi.tokushima-ec.ed.jp/R9_nittei", whereToCheck:"徳島県教委 入学者選抜情報サイト「令和9年度 入学者選抜日程について」", note:"令和9年度の徳島県公立高校入学者選抜日程（県教委公表）による。育成型選抜の願書受付は1/20〜21、検査2/2、結果通知2/6。一般選抜の募集人員は2/8公表。県教委『令和9年度…志願者のみの転住で受検が承認される高等学校』によると池田高校は全国募集Ⅰ（合格可能人数の制限なし）で、育成型選抜の募集競技・分野は普通科：男子硬式野球、男女ハンドボール、男子サッカー、男子・女子レスリング／探究科：探究活動。県外からは事前に中学校長経由で『県外志願特例措置願』を県教委へ提出し教育長の承認が必要（育成型選抜分の手続期間2026-12-01〜2027-01-08、1回の承認で一般・第2次募集まで有効）。" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-16", applyEnd:"2027-02-17", examDate:"2027-03-03〜04", resultDate:"2027-03-13", cycle:"R9",
@@ -1004,8 +996,7 @@ const SCHOOLS = [
     id:"kumamoto_kumakogyo", name:"熊本県立球磨工業高等学校", pref:"熊本県", quota:"前期（特色）選抜・後期（一般）選抜・二次募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（寄宿舎『凛然寮』／下宿）", examDate:null, resultDate:null, cycle:null,
-        note:"凛然寮は人吉高校と共用（男26名・女12名）。下宿2件（永楽荘・セレーノ西間）もあり。学校サイトの『県外受検者の手続きについて』PDFには入試手続きのみ記載され、入寮専用の審査・面接手続きは確認できず未確認。",
-        sourceUrl:"https://sh.higo.ed.jp/kuma-ths/nyushi_joho", whereToCheck:"球磨工業高校サイト入試情報ページ『下宿先一覧』、または電話（0966-22-4189）" },
+        note:"凛然寮は人吉球磨地域の共同寄宿舎で、人吉高校などと共用（男26名・女12名）。下宿2件（永楽荘・セレーノ西間）もあり。入寮の申込方法・審査・時期は学校の『令和9年度入学者募集要項』に記載なし（2026-12-30確認）。問い合わせは学校（0966-22-4189）。", sourceUrl:"https://sh.higo.ed.jp/kuma-ths/nyushi_joho", whereToCheck:"球磨工業高校サイト入試情報ページ『下宿先一覧』、または電話（0966-22-4189）" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12", exclusive:true, cycle:"R9",
         note:"出願締切は正午。", sourceUrl:"https://www.pref.kumamoto.jp/site/kyouiku/277880.html", whereToCheck:"熊本県教育委員会『令和9年度熊本県立高等学校入学者選抜要項』PDF日程表" },
       { type:"exam", key:"kouki", label:"後期（一般）選抜", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1020,8 +1011,7 @@ const SCHOOLS = [
     id:"kumamoto_oguni", name:"熊本県立小国高等学校", pref:"熊本県", quota:"後期（一般）選抜（県外募集の窓口）・二次募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（寄宿舎『ほこすぎ寮』男女各8名）", examDate:null, resultDate:null, cycle:null,
-        note:"入寮資格は『町外在住・通学20km以上』等の規定のみで、入舎申請書・個人票・身元保証書等の書類提出制。面接等の選考プロセスの明記はなく、実施時期（出願前後どちらか）も規定上不明。",
-        sourceUrl:"https://sh.higo.ed.jp/ogunish/page_20250318011927", whereToCheck:"小国高校サイト『地域みらい留学』ページ『寮について』欄・入寮規定PDF" },
+        note:"小国町教育委員会が運営する町営寄宿舎。入寮資格は、小国高校に在籍し、小国町・南小国町の外に保護者と在住して高校から通学距離20km以上の者、またはその他教育委員会が必要と認める者。寮費は月45,000円（施設管理費・食費込み、8月分を除く）で、地域みらい留学生には月2万円の補助あり。入舎申請書・入舎希望者個人票・身元保証書等の書類提出制で、面接等の選考や申込時期は入寮規定・学校ページに記載なし（2026-12-30確認）。問い合わせは小国町教育委員会（0967-46-3317）。", sourceUrl:"https://sh.higo.ed.jp/ogunish/page_20250318011927", whereToCheck:"小国高校サイト『地域みらい留学』ページ『寮について』欄・入寮規定PDF" },
       { type:"exam", key:"kouki", label:"後期（一般）選抜", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", exclusive:true, cycle:"R9",
         note:"小国高校の中高一貫（連携型）選抜は小国中学校在籍者向けで県外生は対象外。県外募集は後期（一般）選抜が窓口。出願締切は正午。", sourceUrl:"https://www.pref.kumamoto.jp/site/kyouiku/277880.html", whereToCheck:"熊本県教育委員会『入学者選抜要項』PDF『Ⅱ中高一貫教育（連携型）』欄" },
       { type:"exam", key:"niji", label:"二次募集", applyStart:"2027-03-15", applyEnd:"2027-03-17", resultDate:"2027-03-23", cycle:"R9", examDate:"2027-03-18",
@@ -1127,9 +1117,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_hakodatesuisan", name:"北海道函館水産高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査", examDate:null, resultDate:null, cycle:null,
-        note:"寮・下宿の入寮審査・選考に関する記載は学校サイト・c-mirai.jpいずれにも見当たらず未確認。",
-        sourceUrl:null, whereToCheck:"学校（0138-49-2411）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"住居関連（民間の下宿等）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページでは、住まいは民間の下宿等を活用（個室、2食＋弁当付きで月額65,000円の例、学校まで自転車10分）とされ、寮の記載はない。入居の申込時期・審査の記載は学校サイトの令和9年度入試情報ページにも見当たらない（2026-12-30確認）ため、出願前に学校（0138-49-2411）へ確認を。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/4a31fb0c-3c8d-4885-b44d-2624802b616d", whereToCheck:"c-mirai.jp 学校ページの住まい欄／学校（0138-49-2411）へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1142,8 +1131,7 @@ const SCHOOLS = [
     id:"hokkaido_ononogyo", name:"北海道大野農業高等学校", pref:"北海道", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（鹿島寮・遠隔生向け）", examDate:null, resultDate:null, cycle:null,
-        note:"寮務部ページに運営方針・行事予定はあるが、入寮審査・選考の名称・時期・必要書類の記載はなく未確認。",
-        sourceUrl:"http://www.oononougyou.hokkaido-c.ed.jp/寮務部", whereToCheck:"学校サイト『寮務部』ページ『鹿島寮の対象者』欄" },
+        note:"学校サイト『寮務部』によると、鹿島寮は自宅が遠くて通学できない生徒のための寮。入寮の申込方法・期限・審査・必要書類の記載は『寮務部』ページにも令和9年度の入試情報ページにも見当たらない（2026-12-30確認）ため、出願前に学校へ確認を。", sourceUrl:"https://www.oononougyou.hokkaido-c.ed.jp/寮務部", whereToCheck:"学校サイト『寮務部』ページ『鹿島寮の対象者』欄" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1155,9 +1143,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_matsumae", name:"北海道松前高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（町中心部『矢野旅館』への下宿）", examDate:null, resultDate:null, cycle:null,
-        note:"町中心部の『矢野旅館』に下宿（和室、人数により相部屋の可能性、温泉・サウナ付き、朝夕食は旅館提供、昼食は平日給食・休日自炊）。町教委担当者が週1回以上訪問し緊急時対応。次年度以降、専用の寮が整備され移転の可能性あり。形式的な『審査』プロセスの記載は見当たらず未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/7827ad74-80f3-413e-ad09-a4527e2f74fd", whereToCheck:"学校ページ『居住タイプ』欄、または学校（0139-42-2149）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"入寮面接（松前町地域留学生徒寄宿舎『桜松寮』・出願前に必要）", examDate:"2026-11-30〜12-04", resultDate:"2026-12-10", cycle:"R9", applyStart:"2026-11-02", applyEnd:"2026-11-26 17:30",
+        note:"松前町教育委員会『松前町地域留学生徒寄宿舎「桜松寮」入寮面接について』（2026-11-02付）と入寮者募集要項による（申込・面接・結果発表は終了）。入寮できるのは、出願前に入寮面接を受けて『入寮内定』となったうえで松前高校に出願し合格した人。面接はZoomで生徒本人と保護者1名が対象、1人15〜20分程度。定員は各学年8名で、希望者が8名を超えた場合は補欠の順位がつき、辞退が出ると順次内定の連絡がある。面接の結果は高校入試の合否とは関係しない。これから検討する場合は、追加の面接や空きの有無を町へ直接確認。寮費は月30,000円（食費・光熱費込み）、朝夕食は毎日提供、昼食は登校日は給食。町へ住所を移すことが条件。問い合わせは松前町教育委員会事務局（0139-42-3060）。", sourceUrl:"https://c-mirai.jp/schools/7827ad74-80f3-413e-ad09-a4527e2f74fd", whereToCheck:"地域みらい留学の学校ページの関連資料『【重要】入寮面接のご案内』PDF（面接案内・面接の流れ・入寮者募集要項・寮則）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1203,9 +1190,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_oumu", name:"北海道雄武高等学校", pref:"北海道", quota:"全国募集（若干名）",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連（新設学生寮・個室男女各3名）", examDate:null, resultDate:null, cycle:null,
-        note:"町の教職員住宅を改修した新設寮を整備中（月額28,000円）。入寮審査に関する情報は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/c0d58a08-6336-4bb6-a197-755d36b2f415", whereToCheck:"学校ページ『生活・住まいの様子』欄" },
+      { type:"dorm", key:"dorm", label:"入寮関連（学生寮・個室男女各3名）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページでは、町の教職員住宅を改修した学生寮（個室、男女各3名、ハウスキーパー常住）で、月額28,000円（食費・光熱費・インターネット代込み）とされる。入寮の申込方法・期限・審査の記載は、雄武高校サイトの令和9年度入試ページ（2026-12-04更新）と町サイトに見当たらない（2026-12-30確認）ため、出願前に学校へ確認を。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/c0d58a08-6336-4bb6-a197-755d36b2f415", whereToCheck:"学校ページ『生活・住まいの様子』欄" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1284,8 +1270,7 @@ const SCHOOLS = [
     id:"hokkaido_tomamaeshogyo", name:"北海道苫前商業高等学校", pref:"北海道", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（男子寮定員30名／女子寮本館21名＋別館15名）", examDate:null, resultDate:null, cycle:null,
-        note:"入寮審査の詳細（面接・書類）は未確認。学生寮パンフレット（男子寮／女子寮／女子寮別館）はc-mirai.jpからダウンロード可。",
-        sourceUrl:"https://c-mirai.jp/schools/a044eebd-3fac-40c8-b0d1-418c174f6dd9", whereToCheck:"学校ページ『受検要項関連資料』欄" },
+        note:"苫前商業高校の令和9年度道外推薦案内では、道外から入学した場合の生活拠点は男子寮・女子寮とされ、不明点は教頭（0164-65-3441）へ問い合わせるよう案内されている。学校サイトによると、寮は苫前町の支援による一人一部屋。入寮の申込方法・期限・審査の日程は学校サイトに見当たらない（2026-12-30確認）ため、出願前に学校へ確認を。", sourceUrl:"https://www.tomamaeshougyou.hokkaido-c.ed.jp/wysiwyg/file/download/1/2373", whereToCheck:"苫前商業高校サイト『中学生の方へ』掲載『令和9年度 道外から推薦入学選抜により出願しようと考えている生徒・保護者の皆さんへ』PDF『3 その他』" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1339,8 +1324,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_kaminokuni", name:"北海道上ノ国高等学校", pref:"北海道", quota:"全国生徒募集（令和9年度が初年度）",
     steps:[
-      { type:"dorm", key:"dorm", label:"寄宿舎入寮審査（申込書郵送）", cycle:"R9", applyStart:"2026-10-19", applyEnd:"2026-12-18 郵送必着",
-        note:"令和9年度入寮審査：上ノ国高校への出願を予定する中学3年生のうち、遠隔地に住み自宅から通学困難な入寮希望者が対象。入寮者募集要項を確認のうえ『上ノ国高等学校寄宿舎入寮審査申込書』を上ノ国町教育委員会事務局 教育連携係（〒049-0611 上ノ国町字大留100番地）へ郵送。提出期限は2026-12-18（金）必着（2026-12-09確認時点の上ノ国町サイトの記載。従前の案内は2026-11-30必着だったが、同ページと募集要項PDFが12/18期限に更新されている）。選考は書類審査と面接で、面接は2026-12-25（金）までに実施（日程は申込書提出後に担当から連絡）。結果通知日は記載なし。住まいはA棟（男子・定員8人）とB棟（女子・定員8人）。問い合わせ：上ノ国町教育委員会事務局 教育連携係（0139-55-2230 内線358）、見学は上ノ国高校（0139-55-3766）。", sourceUrl:"https://www.town.kaminokuni.lg.jp/hotnews/detail/00003769.html", whereToCheck:"上ノ国町サイト『令和9年度入寮審査の実施について【地域みらい留学】』（募集要項・申込書PDF）" },
+      { type:"dorm", key:"dorm", label:"寄宿舎入寮審査（申込書郵送）", cycle:"R9", applyStart:"2026-10-19", applyEnd:"2026-12-18 郵送必着", resultDate:"2027-01-12 まで",
+        note:"『上ノ国高等学校寄宿舎入寮者募集要項（令和９年度入寮審査の実施について）』による。上ノ国高校への出願を予定する中学3年生のうち、自宅からの通学が困難な入寮希望者が対象で、定員は4人以内。『入寮審査申込書』を上ノ国町教育委員会事務局 教育連携係（〒049-0611 上ノ国町大留100番地）へ郵送、2026-12-18（金）必着（受付終了）。選考は書類審査と面接（原則オンライン、生徒と保護者が対象）で、面接は2026-12-25（金）までに実施。審査結果は2027-01-12（火）までに入寮内定通知書で通知。内定後は入寮意思確認書を郵送し、高校の合格を確認した後に正式な入寮決定となる。寄宿舎はA棟（最大8人）とB棟（最大8人）。問い合わせ：上ノ国町教育委員会事務局 教育連携係（0139-55-2230 内線358）、見学は上ノ国高校（0139-55-3766）。", sourceUrl:"https://www.town.kaminokuni.lg.jp/hotnews/detail/00003769.html", whereToCheck:"上ノ国町サイト『令和9年度入寮審査の実施について【地域みらい留学】』（募集要項・申込書PDF）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1348,16 +1333,18 @@ const SCHOOLS = [
     ],
     events:[
       { date:"2026-09-22〜2027-03-31", label:"上ノ国高校 学校訪問・個別相談受付中！", format:"現地", applyUrl:"https://c-mirai.jp/events/623f650f-bb0a-4f64-b279-d9632f2abe82", note:"期間内に随時・複数日開催" },
-      { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
+      { date:"2027-01-07", label:"【1.7開催】かみこう、どうでしょう【写真で見る、上ノ国高校の１年間】", time:"16:00-16:30", format:"オンライン", applyUrl:"https://c-mirai.jp/events/a4aba802-a2bf-4579-b667-d4ae22867031" },
+      { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" },
+      { date:"2027-02-14", label:"【高校ミニフェス】上ノ国高校個別説明会①", time:"11:30-12:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/f90078e7-f49d-4cae-8941-02bb39f53ab9" },
+      { date:"2027-02-14", label:"【高校ミニフェス】上ノ国高校個別説明会②", time:"13:30-14:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/aeee0032-8d64-4573-9df2-04c0e2eb72a5" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/dba4cc5e-ef4c-45ff-adb5-88ab4d6e57e1", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/dba4cc5e-ef4c-45ff-adb5-88ab4d6e57e1", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"hokkaido_kuriyama", name:"北海道栗山高等学校", pref:"北海道", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（女子寮個室定員48名／下宿・町内アパート）", examDate:null, resultDate:null, cycle:null,
-        note:"本館32室個室・別館8室2人部屋。入寮審査の具体的プロセスは見当たらず未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/231371a4-c97b-44be-8793-3263b0f46fca", whereToCheck:"学校ページ『生活・住まいの様子』欄" },
+        note:"地域みらい留学の学校ページでは、住まいの選択肢として女子寮（本館は個室32室・別館は2人部屋8室）、下宿、町内アパートが紹介されている。栗山高校の令和9年度道外推薦案内と学校サイトには住まいや入寮の申込期限・審査の記載がなく（2026-12-30確認）、詳細は教頭（0123-72-1343）へ問い合わせるよう案内されている。", sourceUrl:"https://c-mirai.jp/schools/231371a4-c97b-44be-8793-3263b0f46fca", whereToCheck:"c-mirai.jp 学校ページ『生活・住まいの様子』欄／栗山高校『令和9年度 道外から推薦入学者選抜により出願しようと考えている生徒・保護者の皆さんへ』PDF（https://www.kuriyama.hokkaido-c.ed.jp/wysiwyg/file/download/1/325）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1429,8 +1416,7 @@ const SCHOOLS = [
     id:"hokkaido_nakashibetsu", name:"北海道標津高等学校", pref:"北海道", quota:"全国募集（若干名）",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（学生寮『恵盟寮』・町運営）", examDate:null, resultDate:null, cycle:null,
-        note:"寮母による食事提供、月額約1.3万円。入寮審査の具体的な基準・面接・必要書類は未確認。",
-        sourceUrl:"https://www.shibetsutown.jp/education/highschool/kyoikushinkou/", whereToCheck:"標津町サイト『高校教育振興』欄" },
+        note:"標津町サイトの案内（2026-06-03更新）による。『恵盟寮』は町役場の職員寮を活用した、遠距離から通学する標津高校生向けの寮で、高校まで850m。部屋代と共通の光熱水費は町が全額負担し、個人負担は食費（朝300円・夜450円、昼食の提供なし）、部屋の電気代、部屋用ストーブの灯油代。土日祝日は食堂が休みで、共有の調理室を使える。入寮の申込方法・期限・審査の記載は町サイト・学校サイトの入試関係ページとも見当たらない（2026-12-30確認）。問い合わせ：標津町教育委員会管理課（0153-82-3110）。", sourceUrl:"https://www.shibetsutown.jp/education/?content=154", whereToCheck:"標津町サイト『北海道立標津高等学校』ページと掲載の『高校生寮「恵盟寮」』PDF" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1442,9 +1428,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_kamishihoro", name:"北海道上士幌高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入居関連（地域みらい留学用シェアハウス）", examDate:null, resultDate:null, cycle:null,
-        note:"2人部屋・男女別、地域ボランティアによる食事提供、隔週の寮会議で生徒がルールを決定。正式な『入寮審査』名称・面接・必要書類は未確認。",
-        sourceUrl:"https://www.kamishihoro.jp/place/00000038", whereToCheck:"上士幌町サイト『施設ガイド』内住居記述箇所" },
+      { type:"dorm", key:"dorm", label:"入寮候補者の募集・選考（上士幌高校学生寮・シェアハウス型）", examDate:"2026-10-24", resultDate:"2026-11-04（予定）", cycle:"R9", applyStart:"2026-09-18", applyEnd:"2026-10-20 必着",
+        note:"上士幌町教育委員会『北海道上士幌高等学校学生寮 募集要項（令和9年度入学者用）』（2026-09-18）による。町サイトに『令和9年度受入分の募集は終了しました』と掲載（2026-12-30確認）。募集は3名（地域みらい留学生と道内遠隔地等からの入学生の合計）。上士幌高校が第一志望で合格後必ず入学する人が対象で、申込期間終了までに本人と保護者が寮の見学または説明を受けることが条件。入寮申込書と保健調査票を提出し、書類審査と本人・保護者のオンライン面接（2026-10-24）で選考、結果は郵送で通知（スケジュール上は2026-11-04予定）。入寮候補者は上士幌高校の合格・入学決定後に正式入寮となる。候補者にならなくても出願・受検はできるが、住まいは各自で確保が必要（町教委によるアパートの手配・斡旋はない）。寮は戸建てシェアハウス3棟・全体で最大6名・個室、寮費は月額50,000円（家賃・光熱水費・平日の朝夕食などを含む）、土日祝の食事提供はなし。管理人は常駐せず、ハウスマスターと町担当者が支援。問い合わせ：上士幌町教育委員会教育推進課（01564-2-3014）。", sourceUrl:"https://www.kamishihoro.jp/page/00000505", whereToCheck:"上士幌町サイト『上士幌高等学校学生寮』ページと掲載の募集要項PDF（令和9年度入学者用）・学生寮の概要PDF" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1457,8 +1442,7 @@ const SCHOOLS = [
     id:"hokkaido_shimizu", name:"北海道清水高等学校", pref:"北海道", quota:"全国募集（推薦枠の5%）",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（町教員住宅／駅前民営マンション提供）", examDate:null, resultDate:null, cycle:null,
-        note:"住居費月1.8〜3.5万円、PC購入補助3万円/人。『入寮』形式ではなく町営住宅・民営物件の提供型のため、入居選考の有無は未確認。",
-        sourceUrl:null, whereToCheck:"清水町教育委員会へ電話確認" },
+        note:"地域みらい留学の学校ページでは、町教委所有の教員住宅とJR十勝清水駅前の民営ワンルームマンション（いずれも一人暮らし・個室）が紹介され、住居費は月1.8〜3.5万円程度とされる。清水町議会の答弁（2026年3月）では、令和8年度に生活支援員を配置し、遠方から町内に住む下宿生への助成を予算計上したとされている。入居の申込方法・期限・選考の記載は学校サイトに見当たらない（2026-12-30確認）ため、出願前に清水町教育委員会または学校（0156-62-2156）へ確認を。", sourceUrl:"https://www.town.shimizu.hokkaido.jp/gikai/proceeding/details/82311_3_3.html", whereToCheck:"c-mirai.jp 学校ページの住まい欄（https://c-mirai.jp/schools/5cd10d95-a095-45f7-bb19-186606f8c825）／清水町議会 令和8年第2回定例会会議録（3月11日）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -1483,9 +1467,8 @@ const SCHOOLS = [
   {
     id:"hokkaido_kiritappu", name:"北海道霧多布高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査", examDate:null, resultDate:null, cycle:null,
-        note:"寮の存在・名称・入寮審査の有無は学校サイト・浜中町サイトいずれにも見当たらず未確認。",
-        sourceUrl:null, whereToCheck:"浜中町教育委員会（0153-62-2688）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"住居関連（ホームステイ）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページでは、住まいはホームステイ（個室・学校まで徒歩30分）とされ、寮の記載はない。令和9年度の推薦入学者選抜募集要項と浜中町サイトの入試情報ページには住まいの記載がなく、費用や受入先の決め方、申込時期は確認できていない（2026-12-30時点）。出願前に霧多布高校（0153-62-3224）へ確認を。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/3027d4c1-ec81-4f9c-82bb-3262fc874bc3", whereToCheck:"c-mirai.jp 学校ページの住まい欄／霧多布高校（0153-62-3224）へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"『令和9年度（2027年度）北海道霧多布高等学校推薦入学者選抜募集要項』（浜中町サイト 霧多布高校『入試情報』掲載）による。推薦枠は6名程度（募集定員60名・普通科の10％程度）で、うち道外入学者受入枠は1名。出願の範囲は浜中町の通学区域に保護者等の住所がある者と、北海道外に保護者等の住所がある者。出願者情報のオンライン入力は2026-12-04〜2027-01-21、出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで・中学校長経由）。道外からの出願者は自己推薦書に加えて『道外からの出願希望調書』を提出。面接は2027-02-09（受検者全員に10分程度の個人面接、道外からの出願者は遠隔面接を実施できる）。合格内定通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。合格内定とならなかった場合の再出願は2/18〜22、合格者の発表は3/16 10:00。入学検定料2,200円は現金で浜中町に納入し領収書の写しを願書に同封（道外からの出願者には納付書を送付するので学校へ問い合わせ）。他の都道府県・市町村の公立高校入学者選抜に出願した者は同時に出願できない。", sourceUrl:"https://www.townhamanaka.jp/kiritappukou/files/R9suisennnyuugakusyasennbatubosyuuyoukou.pdf", whereToCheck:"浜中町サイト 霧多布高等学校『入試情報』ページの『推薦入学者選抜募集要項』『入学者選抜の手引』" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-16 10:00", applyEnd:"2027-01-21", cycle:"R9", applyStart:"2027-01-18",
@@ -1533,8 +1516,8 @@ const SCHOOLS = [
   {
     id:"iwate_tatehira", name:"岩手県立平舘高等学校", pref:"岩手県", quota:"いわて留学",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居支援（八幡平市）", examDate:null, resultDate:null, cycle:null,
-        note:"令和9年度いわて留学概要：住居は①市内のペンション（平日3食〈昼は弁当〉＋土曜朝、バス約50分、市補助後の自己負担40,000円/月・食費込）または②学校から約5km圏の大更駅付近のアパート（30,000円〜/月・食費別、教育振興会から最大月40,000円補助、朝夕食は駅近くの飲食店で提供可、バスまたは自転車約20分）。急病時は学校職員と地域のサポーターが対応。八幡平市は宿代・食事代支援、通学定期券購入費の20%助成等も実施。入寮審査・面接・必要書類の記載はなく未確認。", sourceUrl:"https://www.city.hachimantai.lg.jp/soshiki/kyousou/25802.html", whereToCheck:"八幡平市サイト『平舘高校を応援しています』内『市からの支援』欄" },
+      { type:"dorm", key:"dorm", label:"平舘高校『地域みらい留学』申込書の提出（八幡平市・出願と下宿入居の希望者）", examDate:null, resultDate:null, cycle:"R9", applyStart:"2026-10-27", applyEnd:"2026-12-23 必着",
+        note:"八幡平市『令和９年度平舘高等学校「地域みらい留学」ガイド』による。平舘高校への出願と下宿（ペンションアドバンテージ）への入居を希望する者は、『令和９年度岩手県立平舘高等学校地域みらい留学申込書』と『自己紹介シート』を八幡平市企画総務部企画財政課へ提出（2026-10-27〜12-23必着、受付終了）。募集人数4名。受入れ準備のための書類で、入学願書とは別。面接・選考や結果通知の記載はない。未提出で出願を希望する場合は至急、市へ確認。いわて留学（2027-01-26検査）の合格通知書を受け取った後、入居希望者は下宿申込書を同課へ提出し、入居開始は4月上旬頃。住居は①八幡平温泉郷内のペンション（平日3食〈昼は弁当〉＋土曜朝、バス等約50分、市補助後の自己負担は月40,000円で家賃・食事・光熱水費・暖房費・通信料等を含む、バス定期代は市が補助）または②大更駅付近のアパート（月30,000円〜・食費別、市から月40,000円の補助、朝夕食は駅近くで提供可）。問い合わせ：八幡平市企画財政課 0195-74-2111。", sourceUrl:"https://www.city.hachimantai.lg.jp/soshiki/kizai/33139.html", whereToCheck:"八幡平市サイト『令和9年度平舘高等学校「地域みらい留学」のご案内』のガイドPDF（https://www.city.hachimantai.lg.jp/uploaded/attachment/28583.pdf）・生活支援PDF／平舘高校公式note『令和９年度「いわて留学」の実施について』" },
       { type:"exam", key:"iwateryugaku", label:"いわて留学（県外募集枠）検査", examDate:"2027-01-26", resultDate:"2027-02-02", applyEnd:"2027-01-18 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-13",
         sourceUrl:"https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/462/r9_youkou.pdf", whereToCheck:"岩手県教委『令和9年度岩手県立高等学校入学者選抜実施要項』と『令和9年度いわて留学概要』平舘高校PDF（https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/091/434/r9_13.pdf）", note:"令和9年度『いわて留学』（地域ふるさと振興校）：出願1/13〜1/18（休日除く・最終日正午締切）、志願者数発表1/20、検査1/26（13:30集合、15:00終了）、合格通知書は2/2までに中学校へ送付（必着）・合格者数発表2/2、正式な合格者発表は3/15 15:00。募集定員4名。選抜は調査書50・志願理由書50・作文50（50分・800字）の計150点。出願前に志願者本人と保護者の学校見学（学習・居住環境の説明受講）が必須。他の公立高校との併願不可。" },
       { type:"exam", key:"ichiji", label:"一次募集", examDate:"2027-03-04〜05", resultDate:"2027-03-15", applyEnd:"2027-02-09 16:00", cycle:"R9", applyStart:"2027-02-03",
@@ -1627,8 +1610,7 @@ const SCHOOLS = [
     id:"miyazaki_takachiho", name:"宮崎県立高千穂高等学校", pref:"宮崎県", quota:"学区外募集",
     steps:[
       { type:"dorm", key:"housing", label:"住居関連（ホームステイ受入家庭募集）", examDate:null, resultDate:null, cycle:null,
-        note:"学校敷地内に一般生用の生徒寮（約50名在寮）があるが、地域みらい留学生の住居形態はホームステイ（下宿）＋2026年4月からシェアハウスも導入予定で、正式な入寮審査ではない。町がホストファミリーを随時募集中（1次締切7月末、以降随時）。個々の受入審査プロセスは未確認。",
-        sourceUrl:"https://www.town-takachiho.jp/top/soshiki/sougou/TakachihoHS/3913.html", whereToCheck:"高千穂町サイト『ホストファミリー募集案内』欄" },
+        note:"学校敷地内に一般生用の生徒寮（約50名在寮）があるが、地域みらい留学生の住居形態はホームステイ（下宿）＋2026年4月からシェアハウスも導入予定で、正式な入寮審査ではない。高千穂町サイトのホストファミリー募集案内は2024-06-26更新の令和7年4月入学生向けで、令和9年度入学生向けの住居の申込方法・期限は同ページで確認できない（2026-12-30時点）。問い合わせは高千穂町総合政策課（0982-73-1260）。", sourceUrl:"https://www.town-takachiho.jp/top/soshiki/sougou/TakachihoHS/3913.html", whereToCheck:"高千穂町サイト『ホストファミリー募集案内』欄" },
       { type:"exam", key:"suisen", label:"推薦・連携型選抜", examDate:"2027-02-03", resultDate:"2027-02-12", applyEnd:"2027-01-25", cycle:"R9", applyStart:"2027-01-14",
         note:"令和9年度宮崎県立高等学校入学者選抜実施細目（推薦入学者選抜、2026年10月掲載）で確定。出願情報入力1/6〜1/21、出願受付（中学校→高校）1/14〜1/25正午、検査2/3、合格内定通知2/12、合格者発表3/17。本校は全国からの出願を認める学校（普通科16名、地域ビジネス創造科アグリビジネスコース8名・情報観光デザインコース8名が上限）。県外生は入学日までに県内の身元引受人が必要。学区外志願許可申請は12/1〜12/18（中学校確認12/15〜12/22）、申請URLは在籍中学校長が県教委に登録して受け取る。", sourceUrl:"https://www.pref.miyazaki.lg.jp/documents/109134/109134_20260909144123-1.pdf", whereToCheck:"県教委『令和9年度宮崎県立高等学校入学者選抜に関する日程』PDF（生徒募集ページ、2026-09-09更新）" },
       { type:"exam", key:"ippan", label:"一般選抜", examDate:"2027-03-03〜04", resultDate:"2027-03-17", applyEnd:"2027-02-18", cycle:"R9", applyStart:"2027-02-12",
@@ -1685,12 +1667,10 @@ const SCHOOLS = [
         sourceUrl:"https://www.pref.toyama.jp/documents/56046/r09youryou.pdf", whereToCheck:"富山県教委『令和9年度富山県立高等学校入学者選抜実施要領』p.6／『令和9年度富山県立高等学校入学者選抜日程』（https://www.pref.toyama.jp/documents/56046/r9nittei.pdf）", note:"令和9年度実施要領で確認：第2次選抜の志願は3/19・3/23（両日9〜16時）、合格発表3/26 12:30。第2次選抜では検査を実施せず、第1次選抜の学力検査の成績と調査書で選抜する。県教委『令和9年度富山県立高等学校入学者選抜日程』でも全日制の第2次は志願期間（3/19 9時〜3/23 16時）と合格者発表のみで、検査実施期日の設定はない（2026-12-09確認）。このため検査日は空欄。" }
     ],
     events:[
-      { date:"2026-12-25", label:"【オンライン】進路、まだ迷っていてもOK！氷見高校 4つの専門学科説明会｜12/25・26・27", time:"18:00-19:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/607a1cff-1780-4fa0-99d8-5b820d10dc26" },
-      { date:"2026-12-26", label:"【オンライン】進路、まだ迷っていてもOK！氷見高校 4つの専門学科説明会｜12/25・26・27", time:"09:00-10:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/3dcc15df-1576-42b7-8a78-f97916581058" },
-      { date:"2026-12-27", label:"【オンライン】進路、まだ迷っていてもOK！氷見高校 4つの専門学科説明会｜12/25・26・27", time:"09:00-10:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/6df116c2-9b05-4a3b-9373-54559e3bcd7f" },
+      { date:"2027-01-02", label:"【中学3年生向け】まだ間に合う！氷見高校4つの専門学科のオンライン説明会", time:"09:00-09:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/67e4a836-49c1-45e1-886c-b453d52dffec" },
       { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/3084f554-af0c-4b2e-b036-c732d2a78871", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/3084f554-af0c-4b2e-b036-c732d2a78871", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"ishikawa_noto", name:"石川県立能登高等学校", pref:"石川県", quota:"全国募集（推薦）",
@@ -1706,15 +1686,16 @@ const SCHOOLS = [
       { date:"2027-01-13", label:"【一組限定！】能登高校での学びと暮らしがわかる説明会！", time:"18:00-18:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/6bffe625-e117-400e-afe9-34feea97defc" },
       { date:"2027-01-13", label:"【一組限定！】能登高校での学びと暮らしがわかる説明会！", time:"19:00-19:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/c6edd08e-3402-4cc9-afef-3d09d7e3a05d" },
       { date:"2027-01-29", label:"【一組限定！】能登高校での学びと暮らしがわかる説明会！", time:"18:00-18:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/c03b02a7-124a-4ae5-9f1d-26812dd4e402" },
-      { date:"2027-01-29", label:"【一組限定！】能登高校での学びと暮らしがわかる説明会！", time:"19:00-19:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/782494c4-ce33-42d9-8c76-9f002e94e6d8" }
+      { date:"2027-01-29", label:"【一組限定！】能登高校での学びと暮らしがわかる説明会！", time:"19:00-19:40", format:"オンライン", applyUrl:"https://c-mirai.jp/events/782494c4-ce33-42d9-8c76-9f002e94e6d8" },
+      { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/6bd8c54a-245c-4494-884a-f35550b480cc", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/6bd8c54a-245c-4494-884a-f35550b480cc", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"gunma_tsumagoi", name:"群馬県立嬬恋高等学校", pref:"群馬県", quota:"県外募集",
     steps:[
-      { type:"dorm", key:"housing", label:"嬬恋村 村営住宅 入寮面接（未来創造コース・全国募集）", examDate:"2026-11-14", resultDate:null, cycle:"R9", applyEnd:"2026-10-30 必着",
-        note:"嬬恋村『令和９年度未来創造コース新入生全国募集に伴う村営住宅入寮面接について』による（受付・面接は終了）。募集は男女合わせて4名程度。対象は令和9年度に嬬恋高校未来創造コースへの入学を希望し、自宅から公共交通機関での通学に2時間以上かかり、面接前に嬬恋高校と村営住宅を実際に見学した中学3年生と保護者。インタビューシートと面接希望日時調査票を2026-10-30必着で村へ郵送し、面接は11/14に嬬恋村役場で対面実施。結果通知の時期と追加募集の有無は記載がなく未確認（2026-12-25時点）。住居費は月9,000円。学校敷地内の『嬬恋浅間寮』はスケート実技選択者用で別枠。問い合わせ：嬬恋村未来創造課 0279-96-1257。", sourceUrl:"https://www.vill.tsumagoi.gunma.jp/www/contents/1791259592701/index.html", whereToCheck:"嬬恋村サイト『令和９年度未来創造コース新入生全国募集に伴う村営住宅入寮面接について』ページ" },
+      { type:"dorm", key:"housing", label:"嬬恋村 村営住宅 入寮面接（未来創造コース・全国募集）", examDate:"2026-11-14", resultDate:"2026-11-20", cycle:"R9", applyEnd:"2026-10-30 必着", applyStart:"2026-10-09",
+        note:"嬬恋村『令和９年度入学生 村営住宅 入寮者募集要項』による（申込・面接・結果通知は終了）。募集は男女合わせて4名程度。申込資格は、令和9年度に嬬恋高校未来創造コースへの入学を希望し、オープンスクールや個別訪問で嬬恋高校と村営住宅を確認済みで、自宅から公共交通機関での通学に2時間以上かかること。インタビューシートと面接希望日時調査票を10/9〜10/30（必着・郵送のみ）に提出し、11/14に対面で生徒面接（約20分）と保護者面談（約20〜30分）。選考結果は11/20に電子メールと書面で通知。入寮選考と高校入試の合否は別で、入寮可の通知を受けても入試に合格しなければ入寮できない。入試合格後に正式な入寮手続き（保護者と別世帯・別生計の連帯保証人が必要）。追加募集の有無は記載がなく未確認（2026-12-30時点）。住居費は月9,000円。学校敷地内の『嬬恋浅間寮』はスケート実技選択者用で別枠。問い合わせ：嬬恋村未来創造課 0279-96-1257。", sourceUrl:"https://www.vill.tsumagoi.gunma.jp/www/contents/1791259592701/simple/R9youkou.pdf", whereToCheck:"嬬恋村『令和９年度入学生 村営住宅 入寮者募集要項』PDF（6 申込期間・7 入寮面接・9 選考について）、掲載ページ（https://www.vill.tsumagoi.gunma.jp/www/contents/1791259592701/index.html）" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-01-04 9時", applyEnd:"2027-01-29 16時", examDate:"2027-02-16〜17", resultDate:"2027-03-03 10時", cycle:"R9",
         sourceUrl:"https://www.pref.gunma.jp/uploaded/attachment/708782.pdf", whereToCheck:"群馬県教委『令和9年度群馬県公立高等学校入学者選抜実施要項』第2・第3（p.1-4）、別表（p.23）、入学者選抜日程（p.38）", note:"令和9年度群馬県公立高等学校入学者選抜実施要項による全日制課程選抜。出願（WEB出願システムで志願情報登録）は1/4 9時〜1/29 16時、受検料2,200円とインタビューシート（PDF）の登録は1/18〜1/29。志願先変更は2/2〜2/3・2/5〜2/8の各1回（計2回まで）。受検票は2/10 16時交付。学力検査（5教科）2/16、面接等2/17。追検査2/24。選抜結果の発表3/3 10時（WEB出願システム）。嬬恋高校普通科は全ての都道府県から募集（探究アスリートコースはスケート実技又はスキー実技を選択する者）。募集定員は普通科44名（未来創造22・探究アスリート22）。" },
       { type:"exam", key:"niji", label:"二次募集（再募集）", applyStart:"2027-03-03 正午", applyEnd:"2027-03-08 16時", examDate:"2027-03-16", resultDate:"2027-03-19 10時", cycle:"R9",
@@ -1727,8 +1708,7 @@ const SCHOOLS = [
     id:"hyogo_muraoka", name:"兵庫県立村岡高等学校", pref:"兵庫県", quota:"学区外募集",
     steps:[
       { type:"dorm", key:"housing", label:"住居関連（下宿制度、民間運営）", examDate:null, resultDate:null, cycle:null,
-        note:"『寮』ではなく『下宿』。現在案内3件（TKアパート［募集停止中］、川上寮［募集停止中］、Hachikita U Base）。学校主体の正式な入寮審査・面接があるという情報は確認できず未確認。",
-        sourceUrl:"https://www2.hyogo-c.ed.jp/weblog2/muraoka-hs/?page_id=10404", whereToCheck:"学校サイト『下宿情報』欄" },
+        note:"『寮』ではなく『下宿』。学校サイト『下宿情報』の案内は3件で、TKアパート（徒歩1分）と川上寮（徒歩10分）は募集停止中、Hachikita U Base（車で16分、送迎サービスあり）は募集状況の記載なし（2026-12-30確認）。費用・申込方法・時期、入居の審査や面接の有無は掲載がないため、出願前に学校へ空き状況を確認。", sourceUrl:"https://www2.hyogo-c.ed.jp/weblog2/muraoka-hs/?page_id=10404", whereToCheck:"学校サイト『下宿情報』欄" },
       { type:"exam", key:"feb", label:"2月選抜（推薦・特色等）", examDate:"2027-02-16", resultDate:"2027-02-22 14:00", applyEnd:"2027-02-04 12:00", cycle:"R9",
         note:"村岡高校『令和9年度特色選抜生徒募集要項』（2026-12-03掲載）による：普通科 地域アウトドアスポーツ類型で40名（定員80名の50％）、通学区域を定めず全国から募集。本校を第1志望とする者が対象。志願者アカウントの登録は2026-12-14以降で、県外からの志願者は必ず兵庫県教委学事課（078-341-7711 内線76471・76473）に問い合わせてから登録する。出願情報の登録と入学考査料2,200円の支払いののち、中学校長の承認期限は2/4 12:00。書類は志願理由書（様式4）、県外からの志願者は志願届（別途様式2：合格した場合に他の公立高校へ出願しない旨）など。検査は2/16（9:00集合、9:40〜10:30小論文〔作文〕、10:50〜面接）。合格発表は2/22 14:00以降にマイページで確認。合格者説明会は3/23 13:30〜（合格者・保護者とも出席必須）。県学事課の県外志願者向け案内では、推薦・特色選抜の入学志願承認申請の期限は1/29 17:00（主に保護者の転居を伴う志願が対象）。全国募集での要否は学事課への問い合わせ時に確認。", sourceUrl:"https://www2.hyogo-c.ed.jp/weblog2/muraoka-hs/?page_id=3218", whereToCheck:"村岡高校サイト『入試情報』ページの特色選抜 生徒募集要項PDF、兵庫県教委学事課『県外から兵庫県の公立高校へ入学を希望する方へ』（https://www2.hyogo-c.ed.jp/hpe/gakuji/project/kengainyuushi）" },
       { type:"exam", key:"mar", label:"3月選抜（一般）", examDate:"2027-03-11", resultDate:"2027-03-18 10:00", cycle:"R9", applyEnd:"2027-03-01 12:00",
@@ -1753,12 +1733,12 @@ const SCHOOLS = [
   {
     id:"wakayama_kushimotokoza", name:"和歌山県立串本古座高等学校", pref:"和歌山県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連（全国募集生徒向け寄宿舎、3年間入寮）", examDate:null, resultDate:null, cycle:null,
-        note:"入寮固有の審査・面接・必要書類の詳細は未確認。学校サイトの『全国募集』ページ・入学案内ページには寮（寄宿舎）の手続き・日程の記載がなく（2026-12-09確認）、県教委の令和9年度実施要項の別表3（特色化選抜出願条件）・『他の都道府県からの手続』にも寄宿舎の記載はない。全国募集の相談（学校見学・Zoom相談）は学校の全国募集担当（電話0735-62-0004）で受け付けているため、入寮手続きもあわせて学校へ確認。", sourceUrl:"https://www.kushimoto-h.wakayama-c.ed.jp/admissions/student_recruitment/", whereToCheck:"串本古座高校サイト『入学案内』→『全国募集』ページ" },
+      { type:"dorm", key:"dorm", label:"住居関連（寄宿舎またはアパートでの一人暮らし）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、寄宿舎かアパートでの一人暮らしのどちらかを選ぶ。寄宿舎は定員26名、学校まで自転車20分、舎監あり、住居費 月25,000円（光熱費・インターネット代込み）＋食費 月15,000円程度。アパートは学校まで徒歩3分、住居費 月30,000〜35,000円で光熱水費などは別、契約はコーディネーターが手伝う。入寮固有の審査・面接・必要書類の詳細は未確認。学校サイトの『全国募集』ページ・入学案内ページ、県教委の全国募集ページと令和9年度実施要項の特色化選抜【宇宙】【地域】のいずれにも、住まい（寄宿舎・下宿）の手続き・日程の記載はない（2026-12-30確認）。県教委は遠隔地から入学する生徒の生活支援等を行う『生活支援員』を同校に置いている（令和8年度の職員募集）。全国募集の相談（学校見学・Zoom相談）は学校の全国募集担当（電話0735-62-0004）で受け付けているため、特色化選抜の出願（1/21）前に住まいの手続きもあわせて学校へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/5f21a0f9-b1b3-4c57-bc95-cf927775f5d7", whereToCheck:"串本古座高校サイト『入学案内』→『全国募集』ページ" },
       { type:"exam", key:"tokushoku", label:"特色化選抜", applyEnd:"2027-01-21 15:00", examDate:"2027-01-28", resultDate:"2027-02-05", exclusive:true, cycle:"R9",
-        sourceUrl:"https://www.pref.wakayama.lg.jp/prefg/500200/d00221979_d/fil/09nyuusinittei.pdf", whereToCheck:"和歌山県教委『令和9年度県立高等学校入学者選抜』ページ（https://www.pref.wakayama.lg.jp/prefg/500200/d00221979.html）の日程・概要PDF、実施要項ページ（https://www.pref.wakayama.lg.jp/prefg/500200/d00222649.html）", note:"県教委『令和9年度和歌山県立高等学校入学者選抜日程』『同概要』『同実施要項 別表2・別表3』で照合済み：特色化選抜の出願受付1/21（木）、面接等1/28（木）、合格内定2/5（金）。串本古座高校未来創造学科で【宇宙（全国募集）】（宇宙探究コース）と【地域（全国募集）】（地域探究コース）を実施。出願条件は、宇宙探究が『宇宙などの未知の世界に興味・関心があること』、地域探究が『地域の魅力や資源を学ぶことに興味・関心があること』と、いずれも基本的生活習慣・基礎学力が身に付き、進路を積極的に切り拓く意欲があること。【宇宙】は個人面接15分程度（口頭による検査を含む）＋小論文600字程度・60分（当日提示の宇宙や社会課題に関するテーマ）。【地域】は個人面接15分程度（口頭による検査を含む）＋作文600字程度・60分（当日提示の地域社会に関するテーマ）。県外からの志願者は、実施要項『第1』に示す特色化選抜の手続による（一般選抜で必要な進学許可願とは別扱い）。募集枠の人数と手続の詳細は実施要項本文で確認（本文PDFは大容量のため未照合）。日程は『県立高等学校の今後の在り方』の検討状況により一部変更の可能性ありと県教委が注記。（出願締切時刻15:00の出典：リセマム。公式資料で要確認）" },
+        sourceUrl:"https://www.pref.wakayama.lg.jp/prefg/500200/d00214473_d/fil/09youkou_uchu.pdf", whereToCheck:"和歌山県教委『県立高等学校の全国募集』ページ（https://www.pref.wakayama.lg.jp/prefg/500200/d00214473.html）の特色化選抜【宇宙】【地域】PDF（地域：https://www.pref.wakayama.lg.jp/prefg/500200/d00214473_d/fil/09youkou_chiiki.pdf）。合格内定の通知方法は【農業】PDF第10項（https://www.pref.wakayama.lg.jp/prefg/500200/d00214473_d/fil/09youkou_nougyou.pdf）を準用", note:"県教委『令和9年度和歌山県立高等学校入学者選抜実施要項』の特色化選抜【宇宙】【地域】（p.7〜10）で照合済み（2026-12-30）。出願受付は1/21（木）9:00〜15:00に串本古座高校で受付。郵送は書留で1/14〜1/21の消印有効、事前に高校へ電話連絡が必要。募集枠は【宇宙（全国募集）】（未来創造学科 宇宙探究コース）20名程度、【地域（全国募集）】（同 地域探究コース）10名程度で、どちらも他の都道府県からの志願者が対象。検査は1/28（木）9:00集合、9:25〜10:25に小論文（宇宙：宇宙や社会課題に関するテーマ）または作文（地域：地域社会に関するテーマ）、いずれも600字程度・60分で当日提示。10:40〜個人面接15分程度（口頭による検査を含む）。志願者は入学願・受検票・志願理由書と入学考査手数料2,200円（和歌山県証紙）を中学校長へ提出する。合格内定は2/5（金）に中学校長あてに選考結果通知書を書留で郵送（2/9中に届かない場合は2/12正午までに高校へ問い合わせ）、合格者の発表は3/18（木）10:00に掲示。出願条件は、宇宙探究が『宇宙などの未知の世界に興味・関心があること』、地域探究が『地域の魅力や資源を学ぶことに興味・関心があること』と、いずれも基本的生活習慣・基礎学力が身に付き、進路を積極的に切り拓く意欲があること。一般選抜で必要な進学許可願とは別の手続き。日程は『県立高等学校の今後の在り方』の検討状況により一部変更の可能性ありと県教委が注記。" },
       { type:"exam", key:"ippan", label:"一般選抜・スポーツ推薦", applyStart:"2027-02-19正午（一般出願）", applyEnd:"2027-03-03 15:00（本出願）", examDate:"2027-03-10", resultDate:"2027-03-18 10:00", cycle:"R9",
-        note:"県教委『令和9年度和歌山県立高等学校入学者選抜日程』『同概要』で照合済み：一般出願受付2/19（金）、本出願受付3/2（火）・3/3（水）（一般出願時の志望校・学科を1回に限り変更可）、学力検査3/10（水）（国・社・数・理・英 各50分）、面接・実技検査等3/11（木）、合格発表3/18（木）。県外からの一般選抜への志願は、本人と保護者が入学日までに県内に居住することが確実な場合などに限られ、『進学許可願』を2026-12-25〜2027-01-15に県教委県立学校教育課へ提出して許可を受ける必要がある（『他の都道府県からの高等学校入学志願者等に関する手続』）。保護者の転居を伴わない場合は特色化選抜（全国募集）が基本。スポーツ推薦は一般選抜と同日程だが、令和9年度の実施校に串本古座高校は含まれない。日程は『県立高等学校の今後の在り方』の検討状況により一部変更の可能性ありと県教委が注記。（出願締切・合格発表の時刻の出典：リセマム。公式資料で要確認）", sourceUrl:"https://www.pref.wakayama.lg.jp/prefg/500200/d00221979_d/fil/09nyuusinittei.pdf", whereToCheck:"和歌山県教委『令和9年度県立高等学校入学者選抜』ページの日程・概要PDF、実施要項Ⅳ『他の都道府県からの高等学校入学志願者等に関する手続について』PDF（https://www.pref.wakayama.lg.jp/prefg/500200/d00222649_d/fil/32_tahuken.pdf）" },
+        note:"県教委『令和9年度和歌山県立高等学校入学者選抜日程』『同概要』で照合済み：一般出願受付2/19（金）、本出願受付3/2（火）・3/3（水）（一般出願時の志望校・学科を1回に限り変更可）、学力検査3/10（水）（国・社・数・理・英 各50分）、面接・実技検査等3/11（木）、合格発表3/18（木）10:00（県教委の実施要項で時刻も確認、2026-12-30）。県外からの一般選抜への志願は、本人と保護者が入学日までに県内に居住することが確実な場合などに限られ、『進学許可願』を2026-12-25〜2027-01-15に県教委県立学校教育課へ提出して許可を受ける必要がある（『他の都道府県からの高等学校入学志願者等に関する手続』）。保護者の転居を伴わない場合は特色化選抜（全国募集）が基本。スポーツ推薦は一般選抜と同日程だが、令和9年度の実施校に串本古座高校は含まれない。日程は『県立高等学校の今後の在り方』の検討状況により一部変更の可能性ありと県教委が注記。（一般出願・本出願の締切時刻の出典：リセマム。公式資料で要確認）", sourceUrl:"https://www.pref.wakayama.lg.jp/prefg/500200/d00221979_d/fil/09nyuusinittei.pdf", whereToCheck:"和歌山県教委『令和9年度県立高等学校入学者選抜』ページの日程・概要PDF、実施要項Ⅳ『他の都道府県からの高等学校入学志願者等に関する手続について』PDF（https://www.pref.wakayama.lg.jp/prefg/500200/d00222649_d/fil/32_tahuken.pdf）" },
       { type:"exam", key:"tsuibo", label:"追募集", applyEnd:"2027-03-24 16:00", examDate:"2027-03-26", resultDate:"2027-03-30 10:00", cycle:"R9",
         sourceUrl:"https://www.pref.wakayama.lg.jp/prefg/500200/d00221979_d/fil/09nyuusinittei.pdf", whereToCheck:"同上", note:"県教委『令和9年度和歌山県立高等学校入学者選抜日程』『同概要』『同実施要項 別表8』で照合済み（2026-12-02）：追募集は合格者が募集定員に満たない学科（コース等）で実施。出願受付3/24（水）、学力検査等3/26（金）、合格発表3/30（火）。追募集枠の公表は3/18。検査は総合問題（リスニングなし）による学力検査と面接で、串本古座高校の未来創造学科（宇宙探究）（地域探究・文理探究）はいずれも学力検査＋面接（作文・実技なし）。出願締切・合格発表の時刻は実施要項本文で確認（本文PDFは大容量のため今回は時刻を未照合）。" }
     ],
@@ -1769,7 +1749,7 @@ const SCHOOLS = [
     id:"nara_nishiyoshino", name:"五條市立西吉野農業高等学校", pref:"奈良県", quota:"学区外募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（寄宿舎『さくら花寮1・2』、最重要）", examDate:null, resultDate:null, cycle:null,
-        note:"入寮資格は条例上『通学困難』または『教育委員会が認めた特別事由』。入寮申請書（様式第1号）を五條市教育委員会へ提出し、教育委員会が可否を決定、入寮決定後に誓約書（様式第3号）を提出する。学校サイト『寄宿舎のご案内』によると、入学当初は第一桜花寮（32室・1室2名）、原則3年生から第二桜花寮（8戸・1戸3名）。寮使用料は光熱費込みで2人使用 月7,000円・1人使用 月12,000円（閉寮期間も同額）、朝夕食は1日990円（今年度）。令和9年度入学者の申請時期・審査基準は学校サイトに記載がなく未確認（2026-12-25時点）。学校または五條市教育委員会へ確認。", sourceUrl:"https://gojo-agri.jp/school/dormitory/", whereToCheck:"西吉野農高サイト『寄宿舎のご案内』ページ、五條市寄宿舎設置条例施行規則（https://www.city.gojo.lg.jp/section/reiki_int/reiki_honbun/k408RG00001061.html）" },
+        note:"入寮資格は条例上『通学困難』または『教育委員会が認めた特別事由』。入寮申請書（様式第1号）を五條市教育委員会へ提出し、教育委員会が可否を決定、入寮決定後に誓約書（様式第3号）を提出する。学校サイト『寄宿舎のご案内』によると、入学当初は第一桜花寮（32室・1室2名）、原則3年生から第二桜花寮（8戸・1戸3名）。寮使用料は光熱費込みで2人使用 月7,000円・1人使用 月12,000円（閉寮期間も同額）、朝夕食は1日990円（今年度）。令和9年度入学者の申請時期・審査基準は学校サイトに記載がなく未確認（2026-12-30時点）。学校（0747-32-0009）または五條市教育委員会へ確認。", sourceUrl:"https://gojo-agri.jp/school/dormitory/", whereToCheck:"西吉野農高サイト『寄宿舎のご案内』ページ、五條市寄宿舎設置条例施行規則（https://www.city.gojo.lg.jp/section/reiki_int/reiki_honbun/k408RG00001061.html）" },
       { type:"exam", key:"zenkoku", label:"全国募集特別選抜（県外生対象・定員25名）", applyStart:"2027-01-22", applyEnd:"2027-01-26", examDate:"2027-02-01", resultDate:"2027-02-04", exclusive:true, cycle:"R9",
         note:"西吉野農高独自日程（県立の全国募集特別選抜とは別日程）。出願受付は1/22・1/25・1/26の各9〜15時（郵送は1/21消印まで）。検査は2/1に数学の口頭試問・作文・個人面接。合格発表は2/4 14時に学校Webページで受検番号により発表。合格した場合は必ず入学。出願前に五條市教委の県外生対象『入学志願手続き説明会』への出席が必須で、願書・要項はそこで配付。令和9年度の説明会は2026-11-14と2026-12-12の2回が予定され、いずれも日程を過ぎている（追加開催の案内は2026-12-25時点で見当たらない）。未出席の場合は学校・五條市教育委員会へ至急相談。定員に満たない分は一次選抜（2/24）で追加募集。", sourceUrl:"https://gojo-agri.jp/wp-content/uploads/2026/09/r9_jishiyoukou2.pdf", whereToCheck:"西吉野農高『令和9年度入学者選抜実施要項』（全国募集特別選抜実施要項 p.4-5）と『R9入試日程』PDF（gojo-agri.jp/notice/）" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-08", applyEnd:"2027-02-16", examDate:"2027-02-24", resultDate:"2027-03-08", cycle:"R9",
@@ -1800,8 +1780,7 @@ const SCHOOLS = [
     id:"kyoto_shuchi", name:"京都府立須知高等学校", pref:"京都府", quota:"学区外募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連", examDate:null, resultDate:null, cycle:null,
-        note:"地域みらい留学生向けに共同生活の寄宿舎を提供との情報はあるが、入寮固有の審査手続き（面接・書類・実施時期）は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/41e32a78-a4eb-4850-a86e-a05b7ef92628", whereToCheck:"学校ページ" },
+        note:"京丹波町の『京丹波町・夢みらい留学』制度で府外生徒が寮生活を送る（『須知高校魅力化プロジェクトビジョン 2026年〜2028年度版』）。地域みらい留学の学校ページ（2026-12-30確認）では、住まいは留学生数名でのシェアハウス（個室、学校まで自転車5分、ハウスマスターあり）、費用は住居費27,000円・食費30,000円・光熱費8,000円の計 月65,000円。定員、入寮の申込方法・審査・時期は確認できない（2026-12-30時点）。学校（0771-82-1171）または京丹波町へ確認。（費用・住まいの出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://www.town.kyotamba.kyoto.jp/material/files/group/2/syuchivision.pdf", whereToCheck:"京丹波町『須知高校魅力化プロジェクトビジョン』PDF（p.23）、地域みらい留学の学校ページ（https://c-mirai.jp/schools/41e32a78-a4eb-4850-a86e-a05b7ef92628）" },
       { type:"exam", key:"zenki", label:"前期選抜（新制度、統一検査＋学校個別検査）", applyStart:"2027-02-03 9:00", applyEnd:"2027-02-05 17:00", examDate:"2027-02-18（統一）／2027-02-19（個別）", resultDate:"2027-03-05 14:00", exclusive:true, cycle:"R9",
         note:"令和9年度は前期・後期2段階に統合された新制度。出願2/3 9:00〜2/5 17:00（WEB出願。出願情報入力は1/12〜1/18）。2/18統一学力検査（5教科）、2/19学校個別検査。追検査は統一2/24・個別2/25。合格発表3/5 14:00。須知の前期選抜独自枠は普通科50％（A方式15人・B方式15人）、食品科学科50％（A方式15人）。府外居住者が前期選抜に志願するには特別事情具申（許可申請）が必要で、受付は2027-01-05〜01-08（9:00〜16:30）、郵送の場合は2026-12-14〜12-17消印有効。", sourceUrl:"https://www.kyoto-be.ne.jp/koukyou/cms/?p=7529", whereToCheck:"京都府教委『高校入試』新選抜制度の説明ページ、日程PDF" },
       { type:"exam", key:"bukatsu", label:"全国部活動特別入学者選抜（ホッケー部）", applyStart:"2027-02-03 9:00", applyEnd:"2027-02-05 17:00", examDate:"2027-02-18（統一）／2027-02-19（個別）", resultDate:"2027-03-05 14:00", exclusive:true, cycle:"R9",
@@ -1847,9 +1826,8 @@ const SCHOOLS = [
   {
     id:"saga_karatsuseisho", name:"佐賀県立唐津青翔高等学校", pref:"佐賀県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（公営シェアハウス『山雫』予定・現状は町民下宿支援）", examDate:null, resultDate:null, cycle:null,
-        note:"令和9年度から公営シェアハウス型の寮『山雫』の運用開始予定。現状は町民による下宿支援があり、県外生に月3万円の生活支援等。入寮審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/d8e95eb2-cdc1-4e60-9aa7-921e01990425", whereToCheck:"学校ページ『居住タイプ』欄" },
+      { type:"dorm", key:"dorm", label:"住居関連（住居希望事前調査／県立の生徒寮（仮称）・シェアハウス・アパート）", examDate:null, resultDate:null, cycle:"R9", applyEnd:"2026-12-14（住居希望事前調査の回答締切）",
+        note:"学校の『入試・住居手続き案内（2027年度入学生用）』による。住居希望事前調査は、フォームの送付申込が2026-11-25締切、調査の回答が2026-12-14締切（いずれも期限経過）。未申込でも住居を検討中なら学校へ相談できる。令和9年度から学校敷地内で県立の生徒寮（仮称）が稼働予定で、対象は自宅からの通学が困難な者（原則県外在住者）、入舎申込書の提出後に学校長が可否を決定、入舎可能日は原則入学式の1週間前から。舎費は月21,000円、別に夕食代・米代で月16,000円程度の予定、受入れは男女各数名。入舎申込書の提出期限は公表資料に記載なし（2026-12-30確認）。ほかにシェアハウス・アパートがあり、玄海町の生活支援金（年36万円上限）は県の寮に入る場合は対象外。問い合わせは学校（0955-52-2347）。", sourceUrl:"https://www.education.saga.jp/hp/karatsuseishoukoukou/?list_detail=%e5%85%a5%e8%a9%a6%e3%83%bb%e4%bd%8f%e5%b1%85%e6%a1%88%e5%86%85%e3%83%9a%e3%83%bc%e3%82%b8%ef%bc%882027%e5%b9%b4%e5%ba%a6%e5%85%a5%e5%ad%a6%e7%94%9f%e7%94%a8%ef%bc%89", whereToCheck:"唐津青翔高校サイト『入試・住居手続き案内（2027年度入学生用）』、『寮および住居関連情報』の寄宿舎入退舎要領・住居案内PDF" },
       { type:"exam", key:"tokubetsu", label:"特別選抜（佐賀県共通日程）", applyStart:"2027-01-26", applyEnd:"2027-01-27", examDate:"2027-02-02", resultDate:"2027-02-08", exclusive:true, cycle:"R9",
         sourceUrl:SAGA_URL, whereToCheck:"佐賀県教育委員会サイト『高校入試』欄（詳細要項は例年9月発表）" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-15", applyEnd:"2027-02-16", examDate:"2027-03-02〜03", resultDate:"2027-03-10", cycle:"R9",
@@ -1863,8 +1841,8 @@ const SCHOOLS = [
   {
     id:"kumamoto_ashikita", name:"熊本県立芦北高等学校", pref:"熊本県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮・下宿関連", examDate:null, resultDate:null, cycle:null,
-        note:"下宿の歴史はあるが、現況の寮費・審査等の詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/27d1d951-3042-4b16-b1ba-b08a8387fb90", whereToCheck:"学校ページ" },
+      { type:"dorm", key:"dorm", label:"住居関連（寄宿舎なし・近隣の下宿／シェアハウス）", examDate:null, resultDate:null, cycle:null,
+        note:"熊本県教委の令和9年度全国募集パンフレットでは、寄宿舎施設はなく、近隣に下宿およびシェアハウスがあると案内されている。費用・申込方法・時期は同パンフレットと学校の令和9年度前期選抜要項に記載なし（2026-12-30確認）。問い合わせは学校（0966-82-2034）。", sourceUrl:"https://www.pref.kumamoto.jp/uploaded/attachment/319721.pdf", whereToCheck:"熊本県教委『特色のある学科・コースの全国募集のお知らせ』p.7 芦北高校欄、または学校へ確認" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"農業科・林業科・福祉科で実施（各募集定員の50％）。検査は集団面接（3〜4人、20分程度）。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1879,7 +1857,7 @@ const SCHOOLS = [
     id:"kumamoto_asochuo", name:"熊本県立阿蘇中央高等学校", pref:"熊本県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（男女別寮）", examDate:null, resultDate:null, cycle:null,
-        note:"男女別の寮があり県外生も入寮可能。費用等の詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/7369a4f3-7db0-4075-bae0-192fea613a6a", whereToCheck:"学校ページ" },
+        note:"男女別の寮があり県外生も入寮可能。熊本県教委の令和9年度入試パンフレットでも寄宿舎施設ありと案内されている。入寮の申込方法・時期・費用は学校の令和9年度募集要項に記載なし（2026-12-30確認）。問い合わせは学校（阿蘇校舎 0967-22-0070）。", sourceUrl:"https://sh.higo.ed.jp/asochuohs/wysiwyg/file/download/1/7929", whereToCheck:"阿蘇中央高校『令和9年度募集要項』（寮の記載なし）、または学校へ確認" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"普通科・探究科・総合ビジネス科・農と食の科学科・緑と水の科学科・社会福祉科で実施（各募集定員の50％）。検査は個人面接（5分程度）。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1893,8 +1871,8 @@ const SCHOOLS = [
   {
     id:"kumamoto_kamiamakusa", name:"熊本県立上天草高等学校", pref:"熊本県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（整備計画中）", examDate:null, resultDate:null, cycle:null,
-        note:"住環境は計画中との記載があるが詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/6bb20e4e-0e1c-4b38-b307-02879c5e543d", whereToCheck:"学校ページ" },
+      { type:"dorm", key:"dorm", label:"住居関連（上天草市が用意する下宿タイプアパート・予定）", examDate:null, resultDate:null, cycle:null,
+        note:"学校サイトの住環境ページ（現段階での予定と注記あり）による。1人暮らし用の下宿タイプアパート（1DK、学校まで約3.0km）で、冷蔵庫・洗濯機・ベッドフレーム・机などは市が貸与。利用料は月5万円（部屋代・光熱費・通信費込み）、食事は希望制で月2万円（平日の朝昼夕）、退去時清掃費33,000円。申込方法・期限・選考は同ページに記載なし（2026-12-30確認）。", sourceUrl:"https://sh.higo.ed.jp/kamiamakusa/page_20240626085104/page_20240707033304", whereToCheck:"上天草高校サイト『地域みらい留学』ページの住環境案内、または学校へ確認" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"普通科・普通科グローカル文理コース・情報会計科・福祉科で実施（各募集定員の70％）。検査は小論文（50分・600字以内）と集団面接（2〜3人、15分程度）。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1911,8 +1889,7 @@ const SCHOOLS = [
     id:"kumamoto_yabe", name:"熊本県立矢部高等学校", pref:"熊本県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（NPO運営『やまと令和寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"男子寮（学校徒歩1分、個室〜3人部屋、朝夕食＋昼弁当）・女子寮（徒歩10分、元グループホーム、全室個室）。地域からの差し入れ支援もある。入寮審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/0dd10dce-c0fa-4ae8-ada0-c5cf4e6aa1b0", whereToCheck:"学校ページ『居住タイプ』欄" },
+        note:"男子寮（学校徒歩1分、個室〜3人部屋、朝夕食＋昼弁当）・女子寮（徒歩10分、元グループホーム、全室個室）。地域からの差し入れ支援もある。熊本県教委の令和9年度全国募集パンフレットでもNPO法人運営の寮ありと案内されている。入寮の申込方法・審査・時期は同パンフレットと学校の令和9年度前期選抜募集要項に記載なし（2026-12-30確認）。問い合わせは学校（0967-72-0024）。", sourceUrl:"https://c-mirai.jp/schools/0dd10dce-c0fa-4ae8-ada0-c5cf4e6aa1b0", whereToCheck:"学校ページ『居住タイプ』欄" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"普通科（募集定員の30％：作文50分600字以内＋個人面接10分程度）、食農科学科・林業科学科（各50％：個人面接10分程度）で実施。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1927,8 +1904,7 @@ const SCHOOLS = [
     id:"kumamoto_takushin_marine", name:"熊本県立天草拓心高等学校マリン校舎", pref:"熊本県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（『拓洋寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"入寮費8,000円、寮費月額 男子45,000円／女子48,000円（8月は3万円程度）。学年別に部屋・浴室を区分。入寮審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/c548c0ef-6122-46c3-83e6-72340f12ec66", whereToCheck:"学校ページ『居住タイプ』欄" },
+        note:"天草拓心高校『令和9年度入学者選抜要項』による。拓洋寮の定員はマリン校舎の男子18名程度・女子3名程度。前期（特色）選抜の合格内定者（内定通知は2/9）から案内し、定員を超えた場合は抽選。定員を超えた人は男子が啓明寮、女子が桜華寮（いずれも天草地区合同寄宿舎）になる場合がある。入寮の申込期限・抽選日は要項に記載なし（2026-12-30確認）。費用は地域みらい留学の学校ページによると入寮費8,000円、寮費月額 男子45,000円／女子48,000円（8月は3万円程度）。寮の問い合わせはマリン校舎（0969-35-1155）。", sourceUrl:"https://sh.higo.ed.jp/amakusatakushin/wysiwyg/file/download/1/21928", whereToCheck:"天草拓心高校『令和9年度入学者選抜要項』p.7・p.11『寮について』" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"マリン校舎の海洋科学科（海洋航海コース・栽培・食品コース）で実施（各募集定員の50％）。検査は個人面接（8分程度）。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -1945,8 +1921,7 @@ const SCHOOLS = [
     id:"kumamoto_nanryo", name:"熊本県立南稜高等学校", pref:"熊本県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（寄宿舎『至誠寮』、86年の歴史）", examDate:null, resultDate:null, cycle:null,
-        note:"定員12名、2人部屋×6室、月額38,000円（朝夕食＋昼弁当・光熱費込）、舎監＋寮母2名常駐。入寮審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/b8acb886-d8d7-4d73-a383-ad8f479c5e72", whereToCheck:"学校ページ『居住タイプ』欄" },
+        note:"定員12名、基本2人部屋。学校の至誠寮紹介ページでは寮費は月額43,000円（令和8年度。朝昼夕の食費・光熱費等を含む）、入寮費は不要。舎監＋寮母2名常駐。入寮の申込方法・審査・時期は同ページと令和9年度前期選抜の募集要項に記載なし（2026-12-30確認）。問い合わせは学校（0966-45-1131）。", sourceUrl:"https://sh.higo.ed.jp/nanryou/%E8%87%B3%E8%AA%A0%E5%AF%AE%EF%BC%88%E5%AF%84%E5%AE%BF%E8%88%8E%EF%BC%89%E7%B4%B9%E4%BB%8B", whereToCheck:"南稜高校サイト『至誠寮（寄宿舎）紹介』ページ、または学校へ確認" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", exclusive:true, cycle:"R9", yearLabel:null, applyStart:"2027-01-20", applyEnd:"2027-01-25", examDate:"2027-02-02", resultDate:"2027-03-12",
         note:"普通科スポーツコース（実技検査＋口頭プレゼン）、普通科福祉コース・総合農業科・食品科学科・生活経営科（個人面接3分程度＋総合的な学習の時間の成果発表2分以内）で実施（各募集定員の70％）。出願締切は1/25正午。選抜結果（合格内定）は2/9に中学校経由で通知、合格者発表は3/12。合格した場合は必ず入学する者が対象。" },
       { type:"exam", key:"ippan", label:"後期選抜（一般選抜、熊本県共通日程）", applyStart:"2027-02-12", applyEnd:"2027-02-17", examDate:"2027-03-04〜05", resultDate:"2027-03-12", cycle:"R9",
@@ -2025,7 +2000,7 @@ const SCHOOLS = [
     id:"kagoshima_noda", name:"鹿児島県立野田女子高等学校", pref:"鹿児島県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（『白梅寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"学校の寮『白梅寮』（2人部屋・エアコン完備、現寮生18名、東京都・愛知県・熊本県出身の寮生あり）。令和8年度の寮費は4〜1月が月額60,695円（維持費＋食費）、2・3月が月額44,495円（食費のみ）。入寮審査・申込時期は学校ページに記載がなく未確認（2026-11-25時点）。体験留学の宿泊先としても利用。", sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/noda/docs/2026061600070/", whereToCheck:"学校ページ" },
+        note:"学校の寮『白梅寮』（2人部屋・エアコン完備、現寮生18名、東京都・愛知県・熊本県出身の寮生あり）。令和8年度の寮費は4〜1月が月額60,695円（維持費＋食費）、2・3月が月額44,495円（食費のみ）。入寮審査・申込時期は学校ページに記載がなく未確認（2026-12-30時点）。学校（0996-84-2074）へ確認推奨。体験留学の宿泊先としても利用。", sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/noda/docs/2026061600070/", whereToCheck:"学校ページ" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/noda/docs/2026111100109/file_contents/R9_suisen.pdf", whereToCheck:"県教育委員会サイトの令和9年度日程ページ", note:"野田女子高校『令和9年度 推薦入学者選抜募集要項』（2026-11-11掲載）で確定。生活文化科・食物科・衛生看護科で各募集定員の30％（12人）以内、自己推薦方式のみ（女子）。県外生は様式19が必要。出願1/19〜1/25正午必着、2/2に作文50分＋プレゼンテーション（3〜5分）・面接、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後（HP）、合格者説明会3/15 12:40（保護者同伴）。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2039,8 +2014,8 @@ const SCHOOLS = [
   {
     id:"kagoshima_izumikogyo", name:"鹿児島県立出水工業高等学校", pref:"鹿児島県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連", examDate:null, resultDate:null, cycle:null,
-        note:"学校固有の寮・下宿の詳細は未確認（一般に月2〜8万円程度が相場との情報のみ）。", sourceUrl:"http://www.edu.pref.kagoshima.jp/sh/izumi-t/", whereToCheck:"学校サイト" },
+      { type:"dorm", key:"dorm", label:"住居関連（男子寮）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、住まいは寮（集団部屋、学校まで徒歩10分）で、定員は男子24名・女子0名、月額35,000円（食費・光熱費込み、食事は朝夕）。入寮の申込時期・審査の有無は記載がなく未確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/1283361d-7d1c-41f8-8e02-f3dfee12ba46", whereToCheck:"地域みらい留学の学校ページの住まい欄、または学校へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"http://www.edu.pref.kagoshima.jp/sh/izumi-t/docs/2021120200079/file_contents/R9jikosuisen.pdf", whereToCheck:"出水工業高校サイト『令和9年度鹿児島県公立高等学校入学者選抜日程・募集要項について』", note:"出水工業高校『令和9年度 自己推薦入学者選抜 生徒募集要項』（2026-11-24掲載）で確定。自己推薦方式で機械電気科24名・建築科12名（各30％以内）。出願資格に中3の各教科評定に『1』がなく評定合計22以上の条件あり。県外生は様式19が必要（県実施要綱）。出願1/19〜1/25正午必着、2/2 9:40集合で作文50分・面接（自己PRスピーチ3分以内を含む）、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後、合格者集合3/15 13:30（保護者同伴）。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2055,7 +2030,7 @@ const SCHOOLS = [
     id:"kagoshima_okuchi", name:"鹿児島県立大口高等学校", pref:"鹿児島県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（民間寮／下宿の選択可）", examDate:null, resultDate:null, cycle:null,
-        note:"寮生活と下宿を選択可能。寮アシスタント・ハウスマスターがサポート。費用等の詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/c6536d07-08d9-410c-bcf8-7d7241fc7081", whereToCheck:"学校ページ" },
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、寮は個室で定員は男子1名・女子1名、月額72,500円（食費・光熱費・インターネット代込み）、伊佐市の補助10,000円を引いて62,500円。学校まで徒歩で男子寮15分・女子寮30分。受検要項の欄は『資料準備中』で、入寮の申込期限・審査の有無は未確認。出願前に学校（0995-22-1441）へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/c6536d07-08d9-410c-bcf8-7d7241fc7081", whereToCheck:"地域みらい留学の学校ページの住まい欄・受検要項欄、または学校へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/okuchi/docs/2025111800132/file_contents/suisenyoukou.pdf", whereToCheck:"大口高校サイト『入学者選抜募集要項』", note:"大口高校『令和9年度 推薦入学者選抜募集要項』（2026-11-27掲載）で確定。学校推薦・自己推薦合わせて募集定員80人の10％以内。学校推薦は県内中学校の卒業見込み者が対象のため、県外生は自己推薦方式で出願する（県実施要綱により様式19が必要）。出願1/19〜1/25正午必着、2/2 8:45集合で作文60分（600〜800字）とプレゼンテーション（5〜10分程度）・質疑応答、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後、合格者集合は同日13:30（保護者同伴）。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2070,7 +2045,7 @@ const SCHOOLS = [
     id:"kagoshima_isanorin", name:"鹿児島県立伊佐農林高等学校", pref:"鹿児島県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（民間寮）", examDate:null, resultDate:null, cycle:null,
-        note:"見学プログラムあり。費用等の詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/239ee279-8257-479c-8cfa-eba6135d6c77", whereToCheck:"学校ページ" },
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、寮は個室で定員は男子1名・女子1名、月額72,500円（食費・光熱費・インターネット代込み）、自治体の補助10,000円を引いて62,500円。学校まで徒歩で男子寮40分・女子寮25分。受検要項の欄は『資料準備中』で、入寮の申込期限・審査の有無は未確認。出願前に学校（0995-22-1445）へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/239ee279-8257-479c-8cfa-eba6135d6c77", whereToCheck:"地域みらい留学の学校ページの住まい欄・受検要項欄、または学校へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"https://www.pref.kagoshima.jp/ba05/kyoiku-bunka/school/koukou/nyushi/r7/r9youkou.html", whereToCheck:"鹿児島県教委『令和9年度鹿児島県公立高等学校入学者選抜実施要綱』〔3〕5 県外からの志願・『選抜方法案内』姶良・伊佐学区の表", note:"令和9年度選抜方法案内では、伊佐農林高校の推薦入試は農林技術科・生活情報科とも学校推薦方式のみ（自己推薦方式なし）。県実施要綱では県外からの志願者は自己推薦方式でのみ推薦に出願できるため、県外生はこの推薦入試に出願できず、一般入試（2/4〜2/10正午出願、3/3〜4学力検査）で受検する。推薦の出願は1/19〜1/25正午必着、面接等2/2。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2085,7 +2060,7 @@ const SCHOOLS = [
     id:"kagoshima_shibushi", name:"鹿児島県立志布志高等学校", pref:"鹿児島県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連", examDate:null, resultDate:null, cycle:null,
-        note:"寮・下宿情報は検索では確認できず未確認。", sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/shibushi/", whereToCheck:"学校サイト、または学校へ電話確認" },
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、寮は個室で定員は男子3名・女子3名、学校まで徒歩10分、月額55,000円（光熱費・3食の食費込み）。同ページの県外生徒募集の定員は『0名』と表示されているため、受入の可否を含め、出願前に学校（0994-72-0200）へ確認。入寮の申込時期・審査の有無は記載がなく未確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/c48eaa16-e0f4-439e-a084-c32274d4f594", whereToCheck:"地域みらい留学の学校ページの住まい欄、または学校へ電話確認" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/shibushi/docs/2026111200038/file_contents/004.pdf", whereToCheck:"県教育委員会サイトの令和9年度日程ページ", note:"志布志高校『令和9年度 推薦入学者選抜（自己推薦）募集要項』（2026-11-12掲載）で確定。普通科で学校推薦と合わせて36人以内（定員120人の30％以内、学区外からの受検可）。県外生は自己推薦方式で出願（県実施要綱により様式19が必要）。出願1/19〜1/25正午必着、2/2に作文（資料読み取り含む）＋個人面接（自己PR含む）、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後・同日13:30合格者集合（保護者同伴）。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2123,17 +2098,14 @@ const SCHOOLS = [
       { type:"exam", key:"niji", label:"二次募集", examDate:"2027-03-19", resultDate:"2027-03-23", applyEnd:"2027-03-18", cycle:"R9", applyStart:"2027-03-17",
         sourceUrl:KAGOSHIMA_URL, whereToCheck:"同上" }
     ],
-    events:[
-      { date:"2026-12-26", label:"鹿児島県立古仁屋高等学校 入寮二次募集説明会（12/26 19:00〜20:00）", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/df5f5570-6067-41a5-9b2c-ae63e67e492a" },
-      { date:"2026-12-27", label:"鹿児島県立古仁屋高等学校 入寮二次募集説明会（12/27 10:30〜11:30）", time:"10:30-11:30", format:"オンライン", applyUrl:"https://c-mirai.jp/events/63eccc7d-0c25-4676-af8a-2132a923de25" }
-    ],
+    events:[],
     eventsSource:{ url:"https://c-mirai.jp/schools/7294a965-9876-4c44-bc8e-ab1fb4b79c57", where:"c-mirai.jp イベント一覧（2026-12-16時点で更新）。申込はイベントページから。" }
   },
   {
     id:"kagoshima_kikai", name:"鹿児島県立喜界高等学校", pref:"鹿児島県", quota:"離島留学（サンゴ留学）",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査（サンゴ留学、最重要）", examDate:null, resultDate:null, cycle:null,
-        note:"サンゴ留学生の条件は①サンゴ礁科学研究所で3年間学ぶこと②喜界町の入寮審査に合格すること③喜界高校の一般入学者選抜の学力検査に合格すること、の3点。入寮審査は学力検査とは別で、学力検査の前に行われる（喜界町サイト、2026-07-31更新）。地域みらい留学の学校ページに『令和9年度サンゴ留学募集要項』『入寮審査申込書』が掲載されているが、応募締切・審査日は未確認（2026-12-25時点）のため、必ず要項を確認すること。なお島に血縁者がいる生徒などが対象の別制度『ふるさと留学』は、町サイトで提出期限が2026-12-11と案内されている（受付終了）。窓口は喜界町役場企画観光課（0997-65-3682）。", sourceUrl:"https://www.town.kikai.lg.jp/kankou/ritouryugaku.html", whereToCheck:"喜界町サイト『サンゴ留学』ページ、地域みらい留学の学校ページの関連資料『令和9年度サンゴ留学募集要項』" },
+      { type:"dorm", key:"dorm", label:"入寮審査（サンゴ留学、最重要）", examDate:"2026-11-14（予定）", resultDate:"2026-11-20", cycle:"R9", applyStart:"2026-10-01", applyEnd:"2026-10-16 必着",
+        note:"『令和９年度サンゴ留学による寮の入寮審査実施要項』による（応募受付は終了）。応募書類を喜界町役場企画観光課へ郵送（2026-10-01〜10-16必着）。選考は書類審査と面接で2026-11-14（土）予定（応募状況により11/15の場合あり）、結果は11/20にメールで通知し、その後郵送。定員5名（応募状況により増減の場合あり）。審査を通過した人が喜界高校の一般入学者選抜の学力検査に合格すると、正式に入寮決定となる。サンゴ礁科学研究所で3年間学ぶことが要件。寮は1人部屋、月60,000円（食費・研究所で学ぶ費用を含む、町の補助あり）。追加募集の記載はないため、これから検討する場合は町へ直接確認。なお島に血縁者がいる生徒などが対象の別制度『ふるさと留学』は、町サイトで提出期限が2026-12-11と案内されている（受付終了）。窓口は喜界町役場企画観光課（0997-65-3682）。", sourceUrl:"https://c-mirai.jp/schools/b4f62fad-e799-428f-b0c0-acfb013a6ef5", whereToCheck:"地域みらい留学の学校ページの関連資料『令和９年度サンゴ留学募集要項』PDF、喜界町サイト『サンゴ留学』ページ（https://www.town.kikai.lg.jp/kankou/ritouryugaku.html）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
         sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/kikai/docs/2021120200024/file_contents/03_R09_ippan.pdf", whereToCheck:"同上", note:"喜界高校『令和9年度 一般入学者選抜生徒募集要項』（2026-11-18掲載）で確定。出願2/4〜2/10正午必着、出願変更2/15〜2/19正午、学力検査3/3・3/4（面接は3/4 12時〜）、合格者発表3/12 11時以後・合格者集合同日13:30（保護者同伴）。県外生は様式19が必要。サンゴ留学・ふるさと留学の志願者には喜界町を通じて願書等が送付される（同校『県外からの出願について』）。" },
       { type:"exam", key:"niji", label:"二次募集", examDate:"2027-03-19", resultDate:"2027-03-23", applyEnd:"2027-03-18", cycle:"R9", applyStart:"2027-03-17",
@@ -2150,8 +2122,8 @@ const SCHOOLS = [
   {
     id:"kagoshima_okinoerabu", name:"鹿児島県立沖永良部高等学校", pref:"鹿児島県", quota:"離島留学",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮審査（エラブ留学 学生寮）", examDate:null, resultDate:null, cycle:null,
-        note:"地域みらい留学の学校ページに『令和9年度 エラブ留学 学生寮募集要項』『入寮審査申込書』が掲載されており、入寮審査がある。要項本文の申込期間・審査日は未確認（2026-12-25時点）のため、必ず学校ページの要項を確認すること。同ページでは2027年度の県外生募集は4名（男女各2名）、シェアハウス形式。問い合わせは知名町役場企画振興課（0997-84-3162）。", sourceUrl:"https://c-mirai.jp/schools/10491008-2fa8-42b0-92ad-2c988b866957", whereToCheck:"学校ページの関連資料『令和9年度 エラブ留学 学生寮募集要項』、または知名町役場企画振興課" },
+      { type:"dorm", key:"dorm", label:"入寮審査（エラブ留学 学生寮）", examDate:"2026-11-15〜30", resultDate:null, cycle:"R9", applyStart:"2026-10-09", applyEnd:"2026-11-04 必着",
+        note:"『令和９年度エラブ留学 学生寮募集要項』による（応募受付は終了）。応募書類を知名町役場企画振興課へ郵送（2026-10-09〜11-04必着）。選考は書類審査と本人・保護者の面接で、現地は2026-11-15（日）、オンラインは11/16〜11/30に希望日に応じて随時。結果通知日の記載はなく、選考通過者に内定通知が交付される。意向確認書を提出し、沖永良部高校の選抜試験に合格した時点で正式な入寮決定となる。募集は4名（男女各2名）、シェアハウス形式。寮費は月50,000円（光熱水費等込み）＋食費12,000円（昼・夕の2食、朝食は各自）で、町の補助適用後の負担は月32,000円程度の予定（補助制度は調整中）。追加募集の記載はないため、これから検討する場合は町へ直接確認。問い合わせは知名町役場企画振興課（0997-84-3162）。", sourceUrl:"https://c-mirai.jp/schools/10491008-2fa8-42b0-92ad-2c988b866957", whereToCheck:"地域みらい留学の学校ページの関連資料『令和9年度 エラブ留学 学生寮募集要項』PDF、または知名町役場企画振興課" },
       { type:"exam", key:"suisen", label:"推薦等特別選抜", examDate:"2027-02-02", resultDate:"2027-03-12", applyEnd:"2027-01-25", exclusive:true, cycle:"R9", applyStart:"2027-01-19",
         sourceUrl:"https://www.edu.pref.kagoshima.jp/sh/okierabu/docs/2020121400105/file_contents/R09_jikosuisenyoukou.pdf", whereToCheck:"沖永良部高校サイト『入試情報』", note:"沖永良部高校『令和9年度 自己推薦入学者選抜募集要項』（2026-12-02掲載）で確定。学校推薦・自己推薦合わせて普通科8人以内、商業科12人以内。県外生は自己推薦方式で出願（県実施要綱により様式19が必要）。出願1/19〜1/25正午必着、2/2 9:20集合で面接・作文・プレゼンテーション（10分以内。発表データと印刷物は出願時に提出）、結果通知2/8（中学校長宛）、入学確約書2/12正午まで、合格発表3/12 11時以後（HP）、合格者集合は同日13:30（保護者同伴）。" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03〜04", resultDate:"2027-03-12", applyEnd:"2027-02-10", cycle:"R9", applyStart:"2027-02-04",
@@ -2215,31 +2187,31 @@ const SCHOOLS = [
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
         note:"道外からは推薦での出願が基本。推薦で合格内定とならなかった場合の『再出願』が2027-02-18〜22（22日は16:00まで）で、そのまま3/3の学力検査（面接等を実施する学校は3/4）を受検する。追検査は2027-03-10、合格発表は3/16 10:00。なお保護者の転勤等で道内転居が確実な場合などの道外からの一般出願は2/26まで（出願事情説明書が必要）。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/5/4/7/_/02_nitteihyou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" }
     ],
-    events:[],
-    eventsSource:{ url:"https://c-mirai.jp/schools/f9f536f6-5136-49f3-99ca-575851e83670", where:"学校ページ（9〜12月のイベントは本調査時点で未確認）" }
+    events:[
+      { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
+    ],
+    eventsSource:{ url:"https://c-mirai.jp/schools/f9f536f6-5136-49f3-99ca-575851e83670", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"hokkaido_biratori", name:"北海道平取高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（男子寮・女子寮＝空き家活用）", examDate:null, resultDate:null, cycle:null,
-        note:"ハウスマスター常駐、食事は寮母が調理。町の奨学金等支援あり。入寮審査の詳細は未確認。",
-        sourceUrl:"https://c-mirai.jp/schools/374a4569-d068-4765-899b-f284d95f7eac", whereToCheck:"学校ページ『居住タイプ』欄" },
+      { type:"dorm", key:"dorm", label:"入寮関連（学生寮・令和9年4月に新寮開始予定）", examDate:null, resultDate:null, cycle:null,
+        note:"平取高校『School Guide 2027』によると、学生寮にはハウスマスターが常駐し、食事（朝・昼の弁当・夕）は平日のみ提供、学校が休みの日は自炊。地域みらい留学のサイトでは、男子20室・女子20室の新しい寮が令和9年4月に入寮開始予定とされている。令和9年度の入寮の申込期限・抽選などの日程は学校サイト・町サイトで確認できなかった（2026-12-30時点）ため、出願前に平取町まちづくり課地域戦略係（01457-2-2222）へ必ず確認を。（新寮の出典：地域みらい留学サイトの検索結果。公式資料で要確認）", sourceUrl:"https://www.biratori.hokkaido-c.ed.jp/wysiwyg/file/download/1/698", whereToCheck:"平取高校『School Guide 2027』PDF p.6『「学生寮」について』／c-mirai.jp 学校ページ（https://c-mirai.jp/schools/374a4569-d068-4765-899b-f284d95f7eac）" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
         note:"道外からは推薦での出願が基本。推薦で合格内定とならなかった場合の『再出願』が2027-02-18〜22（22日は16:00まで）で、そのまま3/3の学力検査（面接等を実施する学校は3/4）を受検する。追検査は2027-03-10、合格発表は3/16 10:00。なお保護者の転勤等で道内転居が確実な場合などの道外からの一般出願は2/26まで（出願事情説明書が必要）。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/5/4/7/_/02_nitteihyou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" }
     ],
     events:[
-      { date:"2026-11-19〜2026-12-25", label:"北海道びらとり高等学校 個別相談会 随時受付中！！", format:"オンライン", applyUrl:"https://c-mirai.jp/events/c9d341fb-d679-4fa1-87da-64a1c8cd8ec9", note:"期間内に随時・複数日開催" },
       { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/374a4569-d068-4765-899b-f284d95f7eac", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/374a4569-d068-4765-899b-f284d95f7eac", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"hokkaido_teshikaga", name:"北海道弟子屈高等学校", pref:"北海道", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連", examDate:null, resultDate:null, cycle:null,
-        note:"寮あり（地域みらい留学の学校ページの記載）。弟子屈高校の令和9年度道外推薦案内と『全国募集』ページには寮・住まいの記載がなく、費用・申込期限・審査の日程は2026-12-25時点で未公表。詳細は学校（担当：教頭、015-482-2237）へ問い合わせるよう案内されている。", sourceUrl:"https://c-mirai.jp/schools/e855ad4e-80f0-4596-80d7-cb6c485fd70a", whereToCheck:"c-mirai.jp 学校ページ／弟子屈高校『道外から推薦入学者選抜により出願しようと考えている生徒・保護者の皆さんへ』PDF" },
+      { type:"dorm", key:"dorm", label:"弟子屈町地域みらい留学生（住宅の入居候補者）の再募集・選考", examDate:null, resultDate:null, cycle:"R9", applyStart:"2026-11-18", applyEnd:"2026-12-16 必着",
+        note:"『「弟子屈町地域みらい留学生」募集要項【再募集用】（令和9年度入学者用）』による。町内には高校生向けの寮や下宿がなく、町教委が手配するシェアハウスの入居候補者を出願前に選考する方式。再募集は1名・女性のみ（既に女子1名が入居しているため）。申込期間は2026-12-16で終わっているが、町サイト（2026-12-24更新）の題名は『再募集中』のままで、要項には定員に達しない場合は期間を延長することがあるとされるため、受付の有無は弟子屈町教育委員会管理課学校教育係（015-482-2945）へ確認を。選考は申込書類の審査と本人・保護者の面接（オンラインまたは対面、12月中に個別調整）で、基準を満たす人が定員を超えた場合は抽選。結果は郵送（12月下旬ごろ）。候補者が推薦入試に合格すると正式に入居が決まる。候補者にならずに合格した場合は住まいを自分で確保する必要がある（町教委の手配・斡旋なし）。住宅は最大2人・個室、使用料は月額75,000円（光熱水費等込み）で町から月50,000円の補助。朝夕の食事は原則付かず、ハウスマスターは訪問対応（常駐ではない）。", sourceUrl:"https://www.town.teshikaga.hokkaido.jp/kurashi/kyoiku_bunka_sports/gakko/teshikagachoutiikimirairyuugaku/5735.html", whereToCheck:"弟子屈町サイト『弟子屈町地域みらい留学生募集（令和9年度入学者）』ページと掲載の募集要項PDF【再募集用】" },
       { type:"exam", key:"suisen", label:"推薦入試", examDate:"2027-02-09", resultDate:"2027-02-17", applyEnd:"2027-01-21", exclusive:true, cycle:"R9", applyStart:"2027-01-18",
         note:"道外からの出願は推薦入試（道外推薦）で行う。出願受付は2027-01-18〜21（9:00〜16:30、21日は12:00まで）、出願者情報のオンライン入力は2026-12-04〜2027-01-21。面接等は2/9（やむを得ない場合は2/10に継続実施可）。合格内定の通知は2/17まで、入学確約書の提出は2/18〜22（22日は16:00まで）。内定とならなかった場合は再出願（2/18〜22）で一般の学力検査へ進める。", sourceUrl:"https://www.dokyoi.pref.hokkaido.lg.jp/fs/1/3/2/2/2/7/5/3/_/12_dougaisuisenyoukou.pdf", whereToCheck:"北海道教育委員会『令和9年度道立高等学校入学者選抜の手引』（日程表・道外推薦要項・一般要項）" },
       { type:"exam", key:"ippan", label:"一般入試", examDate:"2027-03-03", resultDate:"2027-03-16", applyEnd:"2027-02-22", cycle:"R9", applyStart:"2027-02-18",
@@ -2275,10 +2247,7 @@ const SCHOOLS = [
       { type:"exam", key:"niji", label:"第2次募集", examDate:"2027-03-18", resultDate:"2027-03-23", applyEnd:"2027-03-16", cycle:"R9", applyStart:"2027-03-12",
         sourceUrl:"https://iinan.ed.jp/files/original/2026111911142682923f43399.pdf", whereToCheck:"飯南高校サイト『入試情報』→『令和9年度入学者選抜募集要項』PDF", note:"令和9年度飯南高校入学者選抜募集要項による。欠員がある場合のみ実施（募集人員は3/12 10時に県教委HPで公表）。一般選抜学力検査の受検者が対象（一般選抜で飯南に出願した者は再出願不可）。出願（Web）は3/12 11時〜3/16 15時、面接は3/18、合格発表は3/23 15時。" }
     ],
-    events:[
-      { date:"2026-12-27", label:"【保護者さん向け：１組限定】オンライン個別相談会｜気になることは聞いたもん勝ち", time:"16:30-17:10", format:"オンライン", applyUrl:"https://c-mirai.jp/events/a65e6e0a-816b-4e54-acdc-ca36e169d5bb" },
-      { date:"2026-12-27", label:"【保護者さん向け：１組限定】オンライン個別相談会｜気になることは聞いたもん勝ち", time:"17:20-18:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/ca4b4b19-cbe8-4bc5-8d39-b569f396daeb" }
-    ],
+    events:[],
     eventsSource:{ url:"https://c-mirai.jp/schools/36", where:"c-mirai.jp イベント一覧（2026-12-16時点で更新）。申込はイベントページから。" }
   },
   {
@@ -2308,9 +2277,7 @@ const SCHOOLS = [
       { type:"exam", key:"niji", label:"第2次募集", examDate:"2027-03-18", resultDate:"2027-03-23 15:00", applyEnd:"2027-03-16 15:00", cycle:"R9", applyStart:"2027-03-12",
         sourceUrl:"https://www.yoshika.ed.jp/files/original/2026112516460549894b0aab9.pdf", whereToCheck:"吉賀高校『令和9年度入学者選抜募集要項』PDF p.18〜22（第2次募集）", note:"吉賀高校『令和9年度入学者選抜募集要項』による。3/12 10時に欠員がある場合のみ実施（県教委HPで公表）。出願は3/12 11時〜3/16 15時、面接は3/18（受付10:10〜10:30）、合格発表は3/23 15時。令和9年度の島根県公立高校一般選抜の学力検査を受検していることが条件で、一般選抜で吉賀高校に出願した人は再出願できない。" }
     ],
-    events:[
-      { date:"2026-07-27〜2026-12-25", label:"【個別随時開催！】吉高へ学校＆住まいの見学にきませんか？", format:"現地", applyUrl:"https://c-mirai.jp/events/2f1fde29-1f29-4c18-b891-acdd566877a2", note:"期間内に随時・複数日開催" }
-    ],
+    events:[],
     eventsSource:{ url:"https://c-mirai.jp/schools/3f9b04ec-8efc-45a4-ad74-d870fa442811", where:"c-mirai.jp イベント一覧（2026-11-11時点で更新）。申込はイベントページから。" }
   },
   {
@@ -2348,8 +2315,7 @@ const SCHOOLS = [
     id:"tottori_kurayoshinogyo", name:"鳥取県立倉吉農業高等学校", pref:"鳥取県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（『祥雲寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"生物環境科等1年生が入寮し実習。現在61名在寮。入寮審査の詳細は未確認。",
-        sourceUrl:"https://www.torikyo.ed.jp/kurano-h/", whereToCheck:"学校サイト" },
+        note:"生物科の1年生は1年間、学校敷地内の祥雲寮（男子棟・女子棟）に入寮する。食品科・環境科の1年生と2・3年生は、入寮の目的が認められた場合に許可される。寮費は前月末までに翌月分を納入。入寮の申込時期・必要書類、令和9年度の寮費は学校サイトに記載がない（2026-12-30時点。掲載の寮経費は令和5年度分）。学校へ確認。", sourceUrl:"https://www.torikyo.ed.jp/kurano-h/%E5%AF%AE%E7%94%9F%E6%B4%BB", whereToCheck:"倉吉農業高校サイト『寮生活』ページと、その下の『寮経費（学資金）』『寮ガイド』" },
       { type:"exam", key:"tokushoku", label:"特色選抜", applyStart:"2027-01-25", applyEnd:"2027-01-26 正午", examDate:"2027-02-02", resultDate:"2027-02-09", exclusive:true, cycle:"R9",
         sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-15", applyEnd:"2027-02-17 正午", examDate:"2027-03-04〜05", resultDate:"2027-03-15", cycle:"R9",
@@ -2363,8 +2329,8 @@ const SCHOOLS = [
   {
     id:"tottori_sakai", name:"鳥取県立境高等学校", pref:"鳥取県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連", examDate:null, resultDate:null, cycle:null,
-        note:"寮あり（詳細未確認）。近隣の境港総合技術高校は男子寮月6万円（食費込）の例あり。", sourceUrl:"https://www.pref.tottori.lg.jp/295975.htm", whereToCheck:"学校サイト" },
+      { type:"dorm", key:"dorm", label:"住居関連（男子は市内の合同寮／女子はアパート等）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、男子生徒は市内の合同寮を利用でき（集団部屋、学校まで自転車25分、ハウスマスターあり、月69,000円で日曜夜を除く食費・光熱費・住居維持費込み）、女子生徒はアパート等への入居になる（住まい探しは学校も協力）。申込時期・選考方法は同ページ、学校サイト、令和9年度特色選抜の必要事項のいずれにも記載がない（2026-12-30確認）。学校へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/9956c8e2-172f-4a28-b264-f689bb05555f", whereToCheck:"地域みらい留学の学校ページの住まい欄、境高校サイト（https://www.torikyo.ed.jp/sakai-h/）" },
       { type:"exam", key:"tokushoku", label:"特色選抜", applyStart:"2027-01-25", applyEnd:"2027-01-26 正午", examDate:"2027-02-02", resultDate:"2027-02-09", exclusive:true, cycle:"R9",
         sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-15", applyEnd:"2027-02-17 正午", examDate:"2027-03-04〜05", resultDate:"2027-03-15", cycle:"R9",
@@ -2395,7 +2361,7 @@ const SCHOOLS = [
     id:"tottori_sakaiminatosogo", name:"鳥取県立境港総合技術高等学校", pref:"鳥取県", quota:"全国募集（鳥取ふるさと留学）",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連", examDate:null, resultDate:null, cycle:null,
-        note:"男子寮あり、月6万円（食費込）の例あり。詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/10bd1b7b-708c-4d9c-9132-838d5efedd8d", whereToCheck:"学校ページ、または https://www.torikyo.ed.jp/sakaisogo-h/" },
+        note:"学校サイトによると寮は男子生徒限定で部屋数に限りがあり、応募が多い場合は希望に添えないことがある。家賃は月60,000円以内（食費込み）、管理費 月2,000円、冷暖房費 月2,000円（7〜8月・11〜3月）。この案内は令和6年度の体験入学にあわせた掲載とみられ、令和9年度の金額・申込時期・選考方法は記載がない（2026-12-30時点）。女子生徒の住まいの記載もないため、出願前に学校（0859-45-0411）へ確認。", sourceUrl:"https://www.torikyo.ed.jp/sakaisogo-h/", whereToCheck:"境港総合技術高校サイトのトップページ（寮の案内）、地域みらい留学の学校ページ（https://c-mirai.jp/schools/10bd1b7b-708c-4d9c-9132-838d5efedd8d）" },
       { type:"exam", key:"tokushoku", label:"特色選抜", applyStart:"2027-01-25", applyEnd:"2027-01-26 正午", examDate:"2027-02-02", resultDate:"2027-02-09", exclusive:true, cycle:"R9",
         sourceUrl:"https://www.pref.tottori.lg.jp/secure/1422417/R09_nyuugakusya_houshin.pdf", whereToCheck:"鳥取県教育委員会『令和9年度鳥取県立高等学校入学者選抜方針』PDF" },
       { type:"exam", key:"ippan", label:"一般選抜", applyStart:"2027-02-15", applyEnd:"2027-02-17 正午", examDate:"2027-03-04〜05", resultDate:"2027-03-15", cycle:"R9",
@@ -2411,8 +2377,8 @@ const SCHOOLS = [
   {
     id:"iwate_sumita", name:"岩手県立住田高等学校", pref:"岩手県", quota:"いわて留学",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（髙橋旅館／SumiBASE下宿）", examDate:null, resultDate:null, cycle:null,
-        note:"令和9年度いわて留学概要：住居は①『髙橋旅館』（住田町世田米、個室・Wi-Fi・冷暖房完備、町コミュニティバスで片道約10分）または②『SumiBASE（スミベース）』として住田町が指定する町近郊の下宿先。いずれも平日朝夕2食（休日は自己負担）、昼は町が給食を無料提供（年150食程度）。住田町が宿泊費の2/3を補助し自己負担は月34,000円程度（平日朝夕の食費込）、片道6km以上の通学費も2/3補助。住田町教委が生活相談を行い、急病時は町教委・下宿先・学校が連携。入寮審査の記載はなく未確認。", sourceUrl:"https://c-mirai.jp/schools/29007094-00cd-4a66-a190-00734638b729", whereToCheck:"学校ページ『居住タイプ』欄" },
+      { type:"dorm", key:"dorm", label:"住田高校いわて留学申込書の提出（住田町教育委員会・出願と下宿入居の希望者）", examDate:null, resultDate:null, cycle:"R9", applyStart:"2026-10-01", applyEnd:"2026-12-18（予定）",
+        note:"住田高校『令和9年度いわて留学生志願者の出願・入学までの流れ』による。住田高校への出願と下宿への入居を希望する者は、『住田高等学校いわて留学申込書』と『自己紹介シート』を中学校を通じて住田町教育委員会へ提出（提出期間は予定として2026-10-01〜12-18と記載、期間は経過済み）。募集人数2名（予定）。面接・選考や結果通知の記載はない。未提出で出願を希望する場合は至急、町教委または学校へ確認。事前に学校を直接訪問し、入試や下宿等の説明を受ける。いわて留学（2027-01-26検査）の合格後、2027-03-29（月）に入学手続き、下宿の入居開始は4月上旬頃。住居は①『髙橋旅館』（住田町世田米、個室・Wi-Fi・冷暖房完備、町コミュニティバスで片道約10分）または②『SumiBASE（スミベース）』として住田町が指定する町近郊の下宿先。いずれも平日朝夕2食（休日は自己負担）、昼は町が給食を無料提供（年150食程度）。住田町が宿泊費の2/3を補助し自己負担は月34,000円程度（平日朝夕の食費込）、片道6km以上の通学費も2/3補助。問い合わせ：住田町教育委員会 0192-46-2111、住田高校 0192-46-3142。", sourceUrl:"https://smi-hs.note.jp/n/nd68a1ee5c024", whereToCheck:"住田高校公式note『【住高みらい留学】令和９年度いわて留学県外募集について』掲載の『出願・入学までの流れ』PDF／『令和9年度いわて留学概要』住田高校PDF（https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/091/434/r9_43.pdf）" },
       { type:"exam", key:"iwateryugaku", label:"いわて留学（県外募集枠）検査", examDate:"2027-01-26", resultDate:"2027-02-02", applyEnd:"2027-01-18 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-13",
         sourceUrl:"https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/462/r9_youkou.pdf", whereToCheck:"岩手県教委『令和9年度岩手県立高等学校入学者選抜実施要項』と『令和9年度いわて留学概要』住田高校PDF（https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/091/434/r9_43.pdf）", note:"令和9年度『いわて留学』（地域ふるさと振興校）：出願1/13〜1/18（休日除く・最終日正午締切）、志願者数発表1/20、検査1/26（8:30集合、11:00終了予定）、合格通知書は2/2までに中学校へ送付（必着）・合格者数発表2/2、正式な合格者発表は3/15 15:00。募集定員2名。選抜は調査書150・志願理由書30・個人面接120（15分）・作文100（50分・600字程度）の計400点。出願前に志願者本人と保護者の学校見学（学習・居住環境の説明受講）が必須。他の公立高校との併願不可。" },
       { type:"exam", key:"ichiji", label:"一次募集", examDate:"2027-03-04〜05", resultDate:"2027-03-15", applyEnd:"2027-02-09 16:00", cycle:"R9", applyStart:"2027-02-03",
@@ -2436,8 +2402,7 @@ const SCHOOLS = [
         sourceUrl:"https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/006/462/r9_youkou.pdf", whereToCheck:"岩手県教委『令和9年度岩手県立高等学校入学者選抜実施要項』（Ⅲ二次募集）", note:"二次募集の実施校・定員は3/15 15:00に合格者発表用サイトで公表。出願3/16〜3/18（9〜16時必着）、検査3/23（8:30集合）、合格発表3/25 15:00。いわて留学で不合格となった者が二次募集に出願する場合は2/19までに県教委学校教育室へ問い合わせ。" }
     ],
     events:[
-      { date:"2026-11-01〜2026-12-26", label:"大槌はま留学 中２中１向け 個別説明会 いつでも受付フォーム！", format:"オンライン", applyUrl:"https://c-mirai.jp/events/bc6786a2-9f7b-47be-9f58-883a0788756e", note:"期間内に随時・複数日開催" },
-      { date:"2026-12-26", label:"三陸・大槌で学ぶ 大槌はま留学じっくり説明会", time:"09:00-10:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/97d48b7c-4ccc-408b-8499-e398f6d01e81" },
+      { date:"2026-11-26〜2027-01-31", label:"大槌はま留学 中２中１向け 個別説明会 いつでも受付フォーム！", format:"オンライン", applyUrl:"https://c-mirai.jp/events/bc6786a2-9f7b-47be-9f58-883a0788756e", note:"期間内に随時・複数日開催" },
       { date:"2027-01-05", label:"【16時からのゆるトーク】冬休み中の生活支援員と、学校や暮らしの話をしよう", time:"16:00-17:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/45bb40d8-c67d-4a1f-8f51-996431fe6edf" },
       { date:"2027-01-06", label:"【16時からのゆるトーク】冬休み中の生活支援員と、学校や暮らしの話をしよう", time:"16:00-17:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/aa9d3311-9e22-41b1-b2c0-6b2f838c62b1" },
       { date:"2027-01-07", label:"【16時からのゆるトーク】冬休み中の生活支援員と、学校や暮らしの話をしよう", time:"16:00-17:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/239f8e56-66a9-41fc-868b-9a1ec16ef492" },
@@ -2450,9 +2415,10 @@ const SCHOOLS = [
       { date:"2027-02-25", label:"【顔出し＆声出し無しOK！】民宿下宿から生中継！＋学校説明会", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/4e5d6314-555a-404e-aa9e-cf05b2a5adb1" },
       { date:"2027-03-03", label:"【顔出し＆声出し無しOK！】民宿下宿から生中継！＋学校説明会", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/5fa63bb7-2dab-461f-9458-541b14b4485f" },
       { date:"2027-03-08", label:"30分でわかる！はま留学の魅力⭐", time:"19:30-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/7c9b67c5-3a57-4fab-a694-5b5b0036190c" },
-      { date:"2027-03-12", label:"【顔出し＆声出し無しOK！】個人宅下宿から生中継！＋学校説明会", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/d9ccf115-96b5-4890-8914-a83a84565eb7" }
+      { date:"2027-03-12", label:"【顔出し＆声出し無しOK！】個人宅下宿から生中継！＋学校説明会", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/d9ccf115-96b5-4890-8914-a83a84565eb7" },
+      { date:"2027-03-31", label:"三陸・大槌で学ぶ 大槌はま留学じっくり説明会", time:"19:00-20:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/5ddfb896-38a4-4f09-98fc-6ceb42e40246" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/12", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/12", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"iwate_miyakosuisan", name:"岩手県立宮古水産高等学校", pref:"岩手県", quota:"いわて留学",
@@ -2571,10 +2537,10 @@ const SCHOOLS = [
   {
     id:"yamagata_yuza", name:"山形県立遊佐高等学校", pref:"山形県", quota:"前期（特色）選抜・後期（一般）選抜",
     steps:[
-      { type:"dorm", key:"dorm", label:"『遊佐町自然体験型留学生』の採択（県外生の前期選抜出願の前提）・入寮関連（寮4棟）", examDate:null, resultDate:null, cycle:null,
-        note:"令和9年度遊佐高校入学者募集要項では、県外からの前期（特色）選抜の志願者は『遊佐町自然体験型留学生』に採択されていることが出願要件。前期の出願（2027-01-04〜01-07 12時）より前に町の選考を終えている必要がある。令和9年度入学者向けの町の募集日程は、町公式サイトの募集ページが2026-12-25時点で閲覧できず、原本を確認できていない。応募状況や追加募集の有無は至急、遊佐町役場企画課（0234-72-4523）へ確認。寮は学校から徒歩5〜15分、寮費月25,000円以内（食費・光熱費込・家賃無し）。医療費は町が高3まで全額負担、帰省交通費補助（上限5万円/回）。費用・補助は最新の要項で要確認。", sourceUrl:"https://yuzako.com/", whereToCheck:"遊佐町役場企画課／遊佐高校地域みらい留学サイト（https://yuzako.com/）／遊佐高校『令和9年度入学者募集要項』（https://www.yuza-h.ed.jp/file/2565）" },
+      { type:"dorm", key:"dorm", label:"『遊佐町自然体験型留学生』の採択（県外生の前期選抜出願の前提）・入寮関連（寮4棟）", examDate:"2026-11-09〜11", resultDate:null, cycle:"R9", applyStart:"2026-10-19", applyEnd:"2026-10-30 午後5時必着",
+        note:"遊佐町『令和８年度自然体験型留学生の募集について（令和９年度入学者）』による（受付終了）。令和9年度遊佐高校入学者募集要項では、県外からの前期（特色）選抜の志願者は『遊佐町自然体験型留学生』に採択されていることが出願要件。募集は若干名。申込は在学中学校を通じて遊佐町役場企画課へ郵送、2026-10-19（月）〜10-30（金）午後5時必着。書類は申込書（様式1）・保健調査票（様式2）・学業成績等証明書（様式3）・志望理由書・面接・面談希望調書。選考はオンライン面接で11/9（月）〜11/11（水）に実施（別途、保護者と運営担当者のオンライン面談あり）。結果は在学中学校を通じて11月下旬以降に通知（通知時期は経過済み）。採択後に遊佐高校の入試を受検する。追加募集の案内は2026-12-30時点で見つからない。町の当該ページは直接閲覧できず、内容は検索エンジンに収録された同ページの記載に基づく。追加募集の有無は至急、遊佐町役場企画課（0234-72-4523）へ確認。寮は学校から徒歩5〜15分、寮費月25,000円以内（食費・光熱費込・家賃無し）。医療費は町が高3まで全額負担、帰省交通費補助（上限5万円/回）。費用・補助は最新の要項で要確認。（出典：検索エンジン収録の遊佐町公式ページ。公式資料で要確認）", sourceUrl:"https://www.town.yuza.yamagata.jp/archive/contents-750", whereToCheck:"遊佐町『令和８年度自然体験型留学生の募集について（令和９年度入学者）』（2026-12-30時点で直接閲覧できず）／遊佐町役場企画課／遊佐高校『令和9年度入学者募集要項』（https://www.yuza-h.ed.jp/file/2565）" },
       { type:"exam", key:"zenki", label:"前期（特色）選抜", examDate:"2027-01-19", resultDate:"2027-01-28", applyEnd:"2027-01-07", exclusive:true, cycle:"R9", applyStart:"2027-01-04",
-        note:"令和9年度遊佐高校入学者募集要項による（検査は県のA日程）。出願は山形県公立学校Web出願システムで1/4〜1/7 12時。県外志願者受入れ制度の志願者は『当該都道府県の公立高等学校を志願しない旨の在籍中学校長の証明書』を添付。受検票の印刷は1/13〜1/18。検査は1/19、受付9:00〜9:20、作文9:30〜10:20（400〜600字）、集団面接10:30〜（3名程度・15分程度）。結果は1/28 16時にWeb出願システムで通知、正式な合格者の発表は3/17。総合学科、募集人員は定員40名の70％以内（県外志願者の募集人員10名を含む）。出願要件は(1)総合学科を理解し明確な目的意識を持つ者に加え、(2)評定合計23以上、(3)生徒会役員等・県大会出場、(4)校外のボランティア1年以上継続・県大会レベル入賞、のいずれか一つ以上。県外志願者は(1)と(5)『遊佐町で学びたい意欲を持ち「遊佐町自然体験型留学生」に採択されている者』に加え、それ以外の要件のいずれか一つ以上（出願前に町の採択を受ける。採択手続きの日程は町の募集ページを閲覧できず2026-12-25時点で原本未確認）。選抜割合は調査書（学習の記録）30％・調査書（学習の記録以外）30％・集団面接20％・作文20％。", sourceUrl:"https://www.yuza-h.ed.jp/file/2565", whereToCheck:"遊佐高校『令和9年度入学者募集要項』PDF／山形県教委『令和9年度入学者選抜情報』の西学区『前期（特色）選抜における各校の概要』（遊佐PDF）" },
+        note:"令和9年度遊佐高校入学者募集要項による（検査は県のA日程）。出願は山形県公立学校Web出願システムで1/4〜1/7 12時。県外志願者受入れ制度の志願者は『当該都道府県の公立高等学校を志願しない旨の在籍中学校長の証明書』を添付。受検票の印刷は1/13〜1/18。検査は1/19、受付9:00〜9:20、作文9:30〜10:20（400〜600字）、集団面接10:30〜（3名程度・15分程度）。結果は1/28 16時にWeb出願システムで通知、正式な合格者の発表は3/17。総合学科、募集人員は定員40名の70％以内（県外志願者の募集人員10名を含む）。出願要件は(1)総合学科を理解し明確な目的意識を持つ者に加え、(2)評定合計23以上、(3)生徒会役員等・県大会出場、(4)校外のボランティア1年以上継続・県大会レベル入賞、のいずれか一つ以上。県外志願者は(1)と(5)『遊佐町で学びたい意欲を持ち「遊佐町自然体験型留学生」に採択されている者』に加え、それ以外の要件のいずれか一つ以上（出願前に町の採択を受ける。町の募集は申込10/30・オンライン面接11/9〜11/11で終了。日程の詳細と出典は町の採択のステップを参照）。選抜割合は調査書（学習の記録）30％・調査書（学習の記録以外）30％・集団面接20％・作文20％。", sourceUrl:"https://www.yuza-h.ed.jp/file/2565", whereToCheck:"遊佐高校『令和9年度入学者募集要項』PDF／山形県教委『令和9年度入学者選抜情報』の西学区『前期（特色）選抜における各校の概要』（遊佐PDF）" },
       { type:"exam", key:"kouki", label:"後期（一般）選抜", applyStart:"2027-02-17", applyEnd:"2027-02-22", examDate:"2027-03-07", resultDate:"2027-03-17", cycle:"R9",
         sourceUrl:"https://www.pref.yamagata.jp/700013/koko/r9nyuugakusyasennbatsu.html", whereToCheck:"山形県教育委員会「令和9年度入学者選抜情報」の実施要項・前期（特色）選抜及び後期（一般）選抜の概要／志願先校の募集要項", note:"令和9年度山形県共通日程。出願は2/17〜2/22正午（Web出願システム）、受検票は2/26〜3/7に取得。学力検査は3/7に5教科。合格者発表は3/17 16時。追検査は3/12（学力検査）・3/13（適性検査）。第2次募集は県教育長が特に必要と認めた場合のみ実施（公告は3/5まで）。" }
     ],
@@ -2627,8 +2593,8 @@ const SCHOOLS = [
   {
     id:"ehime_imabarikogyo", name:"愛媛県立今治工業高等学校", pref:"愛媛県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連", examDate:null, resultDate:null, cycle:null,
-        note:"個室寮タグはあるが詳細は未確認。", sourceUrl:"https://c-mirai.jp/schools/7afd21d1-e9fe-4f11-b9d3-1410c37b7d31", whereToCheck:"学校ページ" },
+      { type:"dorm", key:"dorm", label:"住居関連（寮・個室）", examDate:null, resultDate:null, cycle:null,
+        note:"地域みらい留学の学校ページ（2026-12-30確認）によると、全国募集は海事探究科のみ。住まいは学校近くのアパート2フロアーを使う個室で、定員は1学年8名（男女の枠なし）、学校まで自転車で約10分、ハウスマスターあり。月額85,000円（食費・光熱費・インターネット代込み）で、自治体の補助が出た場合は50,000円。補助額は検討中で、正式には2月末に決定するため変わる場合がある。資料欄に『仮入寮希望調書』の掲載があるが、提出期限は未確認。出願前に学校（0898-22-0342）へ確認。（出典：地域みらい留学の学校ページ。公式資料で要確認）", sourceUrl:"https://c-mirai.jp/schools/7afd21d1-e9fe-4f11-b9d3-1410c37b7d31", whereToCheck:"地域みらい留学の学校ページの住まい欄・資料ダウンロード欄（仮入寮希望調書）、または学校へ電話確認" },
       { type:"exam", key:"tokushoku", label:"特色入学者選抜", examDate:"2027-01-29", resultDate:"2027-03-18", applyEnd:"2027-01-19 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-12",
         sourceUrl:"https://ehime-kyoiku.esnet.ed.jp/file/3395", whereToCheck:"愛媛県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』PDF（掲載ページ https://ehime-kyoiku.esnet.ed.jp/koukou/nyuusi/r09nyuusi ）", note:"県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』による。出願1/12 9時〜1/19正午（えひめ電子申請システム。県外特色入学者募集は自己アピール書に加え入学志願理由書を中学校長経由で提出）、検査1/29、合格内定通知2/5 10時〜2/8正午（中学校長経由）、入学確約書の提出は2/12正午まで、正式な合格発表は3/18 10時。" },
       { type:"exam", key:"ippan", label:"一般入学者選抜", examDate:"2027-03-04〜05", resultDate:"2027-03-18", applyEnd:"2027-02-15 正午", cycle:"R9", applyStart:"2027-02-08",
@@ -2709,8 +2675,8 @@ const SCHOOLS = [
   {
     id:"ehime_misaki", name:"愛媛県立三崎高等学校", pref:"愛媛県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連（『速水寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"三崎高校公式サイト『速水寮』ページによる（2026-12-09確認）：自宅が遠い生徒等のための寄宿舎、学校から徒歩10分、定員20名（男子10名・女子10名、男女共用）、舎費月額35,400円（教育振興会費の援助により生徒負担20,400円）、3食あり（昼食は学校へ弁当配達）。このほか伊方町営の寄宿舎『未咲輝寮』（令和3年4月開設）がある。令和9年度の入寮申込・選考の日程は2026-12-09時点で学校サイトに掲載なし。学校（0894-54-0550）へ確認推奨。", sourceUrl:"https://ehm-misaki-h.esnet.ed.jp/page_20191115035548", whereToCheck:"三崎高校サイト『速水寮』ページ・『寄宿舎情報リンク』ページ（https://ehm-misaki-h.esnet.ed.jp/page_20230512013937）" },
+      { type:"dorm", key:"dorm", label:"入寮関連（県営『速水寮』／伊方町営『未咲輝寮』）", examDate:null, resultDate:null, cycle:null,
+        note:"三崎高校魅力化プロジェクトの寄宿舎紹介ページによる（2026-12-30確認）：速水寮は定員20名・月額35,400円、伊方町営の未咲輝寮は定員40名・月額40,000円で、いずれも伊方町から月15,000円の補助あり。両寮とも2人1室、食事は未咲輝寮の食堂で提供（土日祝日は提供なし）。令和9年度の入寮申込・選考の日程は同ページに記載がなく未確認。町営の未咲輝寮は、町の管理運営規則により三崎高校長を通じて入寮申請書を伊方町教育委員会へ提出し、許可を受ける。出願前に学校（0894-54-0550）へ入寮の流れを確認推奨。", sourceUrl:"https://misaki-h.net/dormitory/", whereToCheck:"三崎高校魅力化プロジェクト『寄宿舎紹介』ページ、三崎高校サイト『速水寮』ページ（https://ehm-misaki-h.esnet.ed.jp/page_20191115035548）・『寄宿舎情報リンク』ページ（https://ehm-misaki-h.esnet.ed.jp/page_20230512013937）" },
       { type:"exam", key:"tokushoku", label:"特色入学者選抜", examDate:"2027-01-29", resultDate:"2027-03-18", applyEnd:"2027-01-19 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-12",
         sourceUrl:"https://ehime-kyoiku.esnet.ed.jp/file/3395", whereToCheck:"愛媛県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』PDF（掲載ページ https://ehime-kyoiku.esnet.ed.jp/koukou/nyuusi/r09nyuusi ）", note:"県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』による。出願1/12 9時〜1/19正午（えひめ電子申請システム。県外特色入学者募集は自己アピール書に加え入学志願理由書を中学校長経由で提出）、検査1/29、合格内定通知2/5 10時〜2/8正午（中学校長経由）、入学確約書の提出は2/12正午まで、正式な合格発表は3/18 10時。" },
       { type:"exam", key:"ippan", label:"一般入学者選抜", examDate:"2027-03-04〜05", resultDate:"2027-03-18", applyEnd:"2027-02-15 正午", cycle:"R9", applyStart:"2027-02-08",
@@ -2739,8 +2705,8 @@ const SCHOOLS = [
   {
     id:"ehime_minamiuwa", name:"愛媛県立南宇和高等学校", pref:"愛媛県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連（定員男10名・女10名、施設改善中）", examDate:null, resultDate:null, cycle:null,
-        note:"個室、住居費月4万円。学生寮など住環境の整備に継続的に取り組んでいる（施設改善中）。審査基準は未確認。", sourceUrl:"https://c-mirai.jp/schools/d28f2094-6728-458b-98a8-88b2933c0eb3", whereToCheck:"学校ページ『居住タイプ』欄" },
+      { type:"dorm", key:"dorm", label:"入寮審査（南宇和高校学生寮、定員男10名・女10名）※申込受付終了", examDate:"2026-11-23〜28", resultDate:null, cycle:"R9", applyEnd:"2026-11-17 17:00",
+        note:"南宇和高校魅力化サイトの学生寮欄による（2026-12-30確認）。令和9年度の入寮申込みは2026-11-17 17時締切で終了。入寮面接は2026-11-23（月）または11-28（土）のどちらか（午前・午後から選択、現地またはWEB、20分程度、保護者等も同席）で、結果は12月上旬に通知。追加募集・空き状況の記載はないため、これから検討する場合は学校（0895-72-1241）へ直接確認。選考は通学の困難さ、集団生活への協調性、規律を守る意識、自立への意欲などを総合的に評価し、申込者が多い場合は入寮できないことがある。入寮許可と高校入試は別の手続きで、入寮が許可されても入学が決まるわけではない。寮は個室で月額40,000円（光熱費・食費込み）、学校まで徒歩約3分、入居は3月末〜4月の予定。このほか男子学生住宅（2人部屋、月額25,000円、学校から約1km）があり、学生寮の増築完成後は寮へ移れる場合がある。", sourceUrl:"https://minamiuwa-h.com/", whereToCheck:"南宇和高校魅力化サイトの『学生寮』欄（https://minamiuwa-h.com/#dormitory）" },
       { type:"exam", key:"tokushoku", label:"特色入学者選抜", examDate:"2027-01-29", resultDate:"2027-03-18", applyEnd:"2027-01-19 正午", exclusive:true, cycle:"R9", applyStart:"2027-01-12",
         sourceUrl:"https://ehime-kyoiku.esnet.ed.jp/file/3395", whereToCheck:"愛媛県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』PDF（掲載ページ https://ehime-kyoiku.esnet.ed.jp/koukou/nyuusi/r09nyuusi ）", note:"県教委『令和9年度愛媛県県立高等学校入学者選抜実施要項』による。出願1/12 9時〜1/19正午（えひめ電子申請システム。県外特色入学者募集は自己アピール書に加え入学志願理由書を中学校長経由で提出）、検査1/29、合格内定通知2/5 10時〜2/8正午（中学校長経由）、入学確約書の提出は2/12正午まで、正式な合格発表は3/18 10時。" },
       { type:"exam", key:"ippan", label:"一般入学者選抜", examDate:"2027-03-04〜05", resultDate:"2027-03-18", applyEnd:"2027-02-15 正午", cycle:"R9", applyStart:"2027-02-08",
@@ -2811,10 +2777,7 @@ const SCHOOLS = [
       { type:"exam", key:"niji", label:"欠員補充二次募集", applyStart:"2027-03-11", applyEnd:"2027-03-12", examDate:"2027-03-15", resultDate:"2027-03-16", cycle:"R9", yearLabel:null,
         note:"欠員補充のための2次募集（県共通）：出願3/11・3/12、選抜3/15、合格発表3/16（県教育庁『令和9年度入学者選抜以降の選抜日程について』）。1人でも欠員（入学辞退を含む）が生じたすべての学校・学科で実施。令和9年度から2次募集の学力検査は廃止され、面接を実施（学校・学科により面接のほか必要な検査を行う）。調査書・面接の結果等で選抜し、一般選抜の学力検査の結果を参考とすることがある。本年度いずれの高校にも合格していない者が対象（県の定める併願可能な県内私立高校の合格者は出願可）。欠員状況の公表日は県の公開資料に記載がなく未確認（2026-12-25時点）。", sourceUrl:"https://www.pref.niigata.lg.jp/uploaded/attachment/463055.pdf", whereToCheck:"新潟県教育庁『令和９年度新潟県公立高等学校入学者選抜以降の選抜日程について』（報道資料PDF、3 選抜日程）／『令和９年度新潟県公立高等学校入学者選抜の概要について』（https://www.pref.niigata.lg.jp/uploaded/attachment/482472.pdf）Ⅱ 欠員補充のための２次募集" }
     ],
-    events:[
-      { date:"2026-12-27", label:"【オンライン】国際フロンティア高校 個別相談会", time:"13:00-17:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/96a184ca-793a-4883-9aa3-ad6c43670c23" },
-      { date:"2026-12-28", label:"【オンライン】国際フロンティア高校 個別相談会", time:"09:00-15:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/6f60a302-731b-4007-b8d6-d3ce95f970cc" }
-    ],
+    events:[],
     eventsSource:{ url:"https://c-mirai.jp/schools/46075558-a8ce-40a0-9faa-b874a91ae6e6", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
   },
   {
@@ -2862,7 +2825,7 @@ const SCHOOLS = [
     id:"kochi_reihoku", name:"高知県立嶺北高等学校", pref:"高知県", quota:"全国募集（こうち留学）",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮審査（『嶺北研修交流学舎』、定員32名程度）", examDate:null, resultDate:null, cycle:"R8ref", yearLabel:"令和8年度実績（参考）",
-        note:"令和9年度入学者向けの入寮面接要項は、こうち留学サイト（嶺北高校ページ・お知らせ一覧）と学校サイト（受検者向け入試情報ページは『準備中』）では確認できなかった（2026-12-25時点。c-mirai.jpは429で未読）。こうち留学の嶺北高校ページは『定員には限りがあり、入寮面接を実施しています。詳しくは、れいほく未来創造協議会事務局（TEL 0887-72-9601）へ』と案内。以下は令和8年度入学者向けの実績（こうち留学『【入寮面接】申込受付期間について』）：申込受付2025-09-24〜10-23、①Googleフォーム仮申込10/23締切→②必要書類郵送の本申込10/31締切→③入寮面接（オンライン）11/8または11/9→④入寮可否の連絡は11月下旬頃。令和9年度向けは入寮/入試説明会が2026-09-28・10-02にオンライン開催済みで、例年どおりなら入寮面接は11月上旬に実施済みの時期。こうちフロンティア募集の出願（2027-01-05〜01-08）を検討する場合は、出願前にれいほく未来創造協議会事務局（0887-72-9601）へ追加受付の有無を直接確認。こうち留学サイトによれば寮は男女3学年で約30人（2人部屋または4人部屋、学校まで徒歩5分）、月額50,000円（住居費・食費・光熱費込み、朝夕2食・日曜除く）、県外生徒の定員10名。県教委のこうちフロンティア募集一覧表では寄宿舎入所可能者数は最大10名程度。", sourceUrl:"https://kochi-ryugaku.kochinet.ed.jp/school/reihoku/", whereToCheck:"こうち留学『嶺北高等学校』ページの寄宿舎（寮）欄と、お知らせ一覧（https://kochi-ryugaku.kochinet.ed.jp/event-list?slug=reihoku）。令和8年度実績は https://kochi-ryugaku.kochinet.ed.jp/event/1170/" },
+        note:"令和9年度入学者向けの入寮面接要項は、こうち留学サイト（嶺北高校ページ・お知らせ一覧）では確認できなかった（2026-12-30時点）。こうち留学の嶺北高校ページは『定員には限りがあり、入寮面接を実施しています』とし、寮の問い合わせ先をれいほく未来創造協議会事務局（TEL 0887-72-9601）と案内。以下は令和8年度入学者向けの実績（こうち留学『【入寮面接】申込受付期間について』）：申込受付2025-09-24〜10-23、①Googleフォーム仮申込10/23締切→②必要書類郵送の本申込10/31締切→③入寮面接（オンライン）11/8または11/9→④入寮可否の連絡は11月下旬頃。令和9年度向けは入寮/入試説明会が2026-09-28・10-02にオンライン開催済みで、例年どおりなら入寮面接は11月上旬に実施済みの時期。こうちフロンティア募集の出願（2027-01-05〜01-08）を検討する場合は、出願前にれいほく未来創造協議会事務局（0887-72-9601）へ追加受付の有無を直接確認。こうち留学サイトによれば寮は男女3学年で約30人（2人部屋または4人部屋、学校まで徒歩5分）、月額50,000円（住居費・食費・光熱費込み、朝夕2食・日曜除く）、県外生徒の定員10名。県教委のこうちフロンティア募集一覧表では寄宿舎入所可能者数は最大10名程度。", sourceUrl:"https://kochi-ryugaku.kochinet.ed.jp/school/reihoku/", whereToCheck:"こうち留学『嶺北高等学校』ページの寄宿舎（寮）欄と、お知らせ一覧（https://kochi-ryugaku.kochinet.ed.jp/event-list?slug=reihoku）。令和8年度実績は https://kochi-ryugaku.kochinet.ed.jp/event/1170/" },
       { type:"exam", key:"frontier", label:"こうちフロンティア募集【中山間等先行募集】", applyStart:"2027-01-05", applyEnd:"2027-01-08 17:00", examDate:"2027-01-14 9:30", resultDate:"2027-01-25 9:00", exclusive:true, cycle:"R9",
         note:"県教委『令和9年度高知県立高等学校入学志願者取扱要項』および『令和9年度こうちフロンティア募集【中山間等先行募集】の実施校及び募集定員、検査内容等一覧表』による。嶺北高校：検査1/14(木)9時30分〜（プレゼンテーション12分＝プレゼン7分・質疑応答5分、テーマ「嶺北高校のアドミッション・ポリシーと『私』」、スケッチブックやポスターなど紙媒体のみ使用可）、R9募集定員35名、寄宿舎入所可能者数 最大10名程度。Web出願（志願者情報等の登録は2026年12月から予定）、中学校等による承認・調査書等提出は1/5〜1/8 17時、合格発表1/25 9時。合格者は1/26〜2/2に入学意思確認書を提出。志願先変更不可。県外からの志願は事前に県教委の志願承認が必要。寄宿舎入所希望者は事前に志願先高校へ連絡（入所に当たっての面談等を実施する場合あり）。", sourceUrl:"https://sites.google.com/g.kochinet.ed.jp/kochi-highschool-entrance-exam/令和9年度高知県公立高等学校入学者選抜について", whereToCheck:"高知県教委 高校入試専用ページ『令和9年度高知県公立高等学校入学者選抜について』の⑦こうちフロンティア募集一覧表（https://drive.google.com/file/d/1idNba3S2j3tDo2x5eOyrT6SiWZqI6N6S/view）" },
       { type:"exam", key:"a", label:"A日程", applyStart:"2027-02-01", applyEnd:"2027-02-03", examDate:"2027-03-03〜04", resultDate:"2027-03-12", exclusive:true, cycle:"R9",
@@ -2871,16 +2834,15 @@ const SCHOOLS = [
         sourceUrl:"https://www.pref.kochi.lg.jp/doc/2026011400217/", whereToCheck:"同上PDF" },
     ],
     events:[
-      { date:"2026-12-26〜2026-12-28", label:"【受付終了】探究×創造キャンプ in Winter 2026", format:"現地", applyUrl:"https://c-mirai.jp/events/70f39028-8f5e-46f3-8a29-49b905d1b71c", note:"期間内に随時・複数日開催" },
       { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/a498fa71-acda-4bd3-a2eb-e1bad5a54c7d", where:"c-mirai.jp イベント一覧（2026-12-16時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/a498fa71-acda-4bd3-a2eb-e1bad5a54c7d", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"kochi_yusuhara", name:"高知県立梼原高等学校", pref:"高知県", quota:"全国募集（こうち留学）",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（寮『ゆすゆす』）", examDate:null, resultDate:null, cycle:null,
-        note:"梼原高校サイトによる。こうちフロンティア募集（1月）で寮『ゆすゆす』の受入定員に達した場合、それ以降のA日程・B日程では合格しても入寮できないため、入寮希望者は注意。入寮申込・面接の日程は学校サイトに掲載なし（2026-12-25時点）。入寮希望者は出願前に学校（0889-65-0181）へ連絡。県教委のフロンティア募集一覧表では令和9年度の寄宿舎入所可能者数は最大24名。梼原町生涯学習交流センター内、2026年3月に女子寮が完成し男女別棟、2〜3人部屋、各部屋にトイレ・風呂・キッチン・洗濯機・Wi-Fi。費用は月額45,000円（住居費15,000円＋食費30,000円）＋入寮費5,000円/年で、2027年4月に寮費改定の予定（改定後の額は未記載）。", sourceUrl:"https://kochi-yusuhara.jp/school_data", whereToCheck:"梼原高校サイト『学校データ』ページの寮『ゆすゆす』欄、寮パンフレット2027（https://kochi-yusuhara.jp/wp-content/uploads/2026/12/yusuyusu_pamphlet2027.pdf）" },
+      { type:"dorm", key:"dorm", label:"住居関連（寮『ゆすゆす』）※事前の入寮試験なし", examDate:null, resultDate:null, cycle:"R9",
+        note:"梼原高校『Q＆A』（学校サイト掲載、2026-12-30確認）による。寮『ゆすゆす』は現在のところ入寮試験の予定がなく、入学試験（フロンティア募集を含む）に合格し入学が決定した人が入寮可能となる。ただし、こうちフロンティア募集（1月）で受入定員に達した場合、それ以降のA日程・B日程では合格しても入寮できないため、入寮希望者は出願前に学校（0889-65-0181）へ連絡。寮の定員は3学年合計70名で、県教委のフロンティア募集一覧表では令和9年度の寄宿舎入所可能者数は最大24名。入寮する場合は原則として梼原町へ住民票を移す。寮以外の下宿・アパートからの通学も可能だが、学校から紹介できる物件はない。2026年3月に女子寮が完成し男女別棟、各部屋にトイレ・風呂・キッチン・洗濯機・Wi-Fi。費用は月額45,000円（住居費15,000円＋食費30,000円）＋入寮費5,000円/年で、2027年4月に寮費改定の予定（改定後の額は要確認）。", sourceUrl:"https://kochi-yusuhara.jp/wp-content/uploads/2026/12/qa_hogosya.pdf", whereToCheck:"梼原高校サイト『学校データ』ページ（https://kochi-yusuhara.jp/school_data）の寮『ゆすゆす』欄と、同ページ掲載の『Q＆A』PDF" },
       { type:"exam", key:"frontier", label:"こうちフロンティア募集【中山間等先行募集】", applyStart:"2027-01-05", applyEnd:"2027-01-08 17:00", examDate:"2027-01-14 9:00", resultDate:"2027-01-25 9:00", exclusive:true, cycle:"R9",
         note:"県教委『令和9年度高知県立高等学校入学志願者取扱要項』および『令和9年度こうちフロンティア募集【中山間等先行募集】の実施校及び募集定員、検査内容等一覧表』による。檮原高校：検査1/14(木)9時〜（面接 個人8分・作文400字/30分）、R9募集定員30名、寄宿舎入所可能者数 最大24名。Web出願（志願者情報等の登録は2026年12月から予定）、中学校等による承認・調査書等提出は1/5〜1/8 17時、合格発表1/25 9時。合格者は1/26〜2/2に入学意思確認書を提出。志願先変更不可。県外からの志願は事前に県教委の志願承認が必要。寄宿舎入所希望者は事前に志願先高校へ連絡（入所に当たっての面談等を実施する場合あり）。", sourceUrl:"https://sites.google.com/g.kochinet.ed.jp/kochi-highschool-entrance-exam/令和9年度高知県公立高等学校入学者選抜について", whereToCheck:"高知県教委 高校入試専用ページ『令和9年度高知県公立高等学校入学者選抜について』の⑦こうちフロンティア募集一覧表（https://drive.google.com/file/d/1idNba3S2j3tDo2x5eOyrT6SiWZqI6N6S/view）" },
       { type:"exam", key:"a", label:"A日程", applyStart:"2027-02-01", applyEnd:"2027-02-03", examDate:"2027-03-03〜04", resultDate:"2027-03-12", exclusive:true, cycle:"R9",
@@ -2979,8 +2941,8 @@ const SCHOOLS = [
   {
     id:"shizuoka_toi", name:"静岡県立伊豆総合高等学校土肥分校", pref:"静岡県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"住居関連（下宿制度、定員10名程度）", examDate:null, resultDate:null, cycle:null,
-        note:"定員は県外生・県内生合わせて10名程度（男子5名程度・女子5名程度）、遠距離で通学困難な生徒を優先紹介。食事は朝夕2食（土日祝・長期休業中は提供なし、登校日の昼食は弁当注文可）。入居時に礼金40,000円、損害保険（3年間で約40,000円）に加入。", sourceUrl:"https://www.edu.pref.shizuoka.jp/_files/00198073/R7hikkeiHP.pdf", whereToCheck:"生徒心得PDF、または学校（0558-98-0211）へ電話確認" },
+      { type:"dorm", key:"dorm", label:"下宿入居希望調査（下宿制度、定員10名程度）", examDate:null, resultDate:null, cycle:"R9", applyEnd:"2026-11-27（下宿入居希望調査票の提出期限）",
+        note:"学校の文書『令和９年度 土肥分校入学者の下宿入居希望調査について』（2026年9月付）による。土肥分校に合格した場合に下宿への入居を希望する人は、『下宿入居希望調査票』を中学校または保護者から2026-11-27（金）までに土肥分校へ提出（期限経過）。下宿の定員を上回る可能性があると案内されているため、未提出で希望する場合は至急、学校（0558-98-0211）へ相談。選考の方法・結果通知の記載はない。紹介できる下宿は県外生・県内生合わせて10名程度（男子5名程度・女子5名程度）で、遠距離で通学が困難な生徒を優先。下宿代は月90,000円のうち家庭負担50,000円、伊豆市の補助40,000円（令和8年度）、入居時に礼金40,000円。長期休業中は原則自宅へ戻る。舎監はおらず、オーナー等が対応。", sourceUrl:"https://c-mirai.jp/schools/92585e69-5bfb-4f19-8d43-11e49266a34e", whereToCheck:"地域みらい留学の学校ページの関連資料『県外受検希望者宛文書（下宿関連）』『下宿について』『下宿希望調査』PDF" },
       { type:"exam", key:"tokushoku", label:"県外生徒特色選抜", examDate:"2027-03-03〜04", resultDate:"2027-03-12 正午", applyEnd:"2027-02-18 正午", exclusive:true, cycle:"R9", applyStart:"2027-02-16",
         note:"『過疎地域の持続的発展の支援に関する特別措置法』に基づき令和5年度入試から実施、首都圏を中心に年間5人程度を募集（令和9年度の募集割合は普通科定員の14％程度）。県外に居住している者が対象で、一般選抜との併願不可・県内公立高校への志願変更も不可。3/3は学力検査（一般選抜に準ずる5教科）と15:00〜志願理由書等の記入、3/4は8:30受付・9:00以降に面接（土肥分校の特別選抜は個人面接2回）。選抜は調査書・学力検査・面接の結果等を総合的に審査。追検査は2027-03-09。合格者発表は3/12正午以降。", sourceUrl:"https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/031/857/r9kengai1.pdf", whereToCheck:"静岡県教育委員会『令和9年度入学者選抜実施要領』Ⅱ-5 県外生徒特色選抜（抜粋PDF）、『公立高校をめざすあなたへⅡ』p.8（付属資料3）" },
       { type:"exam", key:"ippan", label:"一般選抜（静岡県共通日程）", applyStart:"2027-02-16", applyEnd:"2027-02-18", examDate:"2027-03-03〜04", resultDate:"2027-03-12", cycle:"R9",
@@ -2995,7 +2957,7 @@ const SCHOOLS = [
     id:"shizuoka_sakuma", name:"静岡県立浜松湖北高等学校佐久間分校", pref:"静岡県", quota:"全国募集",
     steps:[
       { type:"dorm", key:"dorm", label:"入寮関連（地域運営の寄宿舎『啓成寮』）", examDate:null, resultDate:null, cycle:null,
-        note:"学校サイトによる：寄宿舎『啓成寮』は男子のみ、定員14名。女子には下宿を案内（若干名）。寮費は実質月45,000円。学校まで徒歩15秒、家具・家電付き、夕食は地元の方が調理。入寮の申込方法・時期・選考の有無は記載がなく未確認（2026-12-25時点）。学校（053-965-0065）へ確認。", sourceUrl:"https://www.edu.pref.shizuoka.jp/sakuma-b/about/about.html", whereToCheck:"佐久間分校サイト『学校・寮案内パンフレット』ページ" },
+        note:"学校の案内『佐久間分校寄宿舎 啓成寮 入舎のご案内 2027』による：入寮希望者は啓成寮運営協議会に申請書を提出し、協議会が入寮を許可する者を選考・決定する（申請書の提出期限・選考日・結果通知の時期は記載がなく未確認。2026-12-30時点）。対象は通学困難な男子生徒で、定員12人（最大14人）。女子には下宿を案内（若干名、学校サイト）。入寮費5,000円、寮費は実質月45,000円（食費・舎監費等）。朝・昼（弁当）・夕の食事付き、家具・家電付き。土日祝日と校長が定める日は閉寮日で、滞在希望者は協議会に要相談（食費別途）。出願（2027-02-16〜）より前に学校（053-965-0065）へ申請時期を確認。", sourceUrl:"https://www.edu.pref.shizuoka.jp/_files/00292306/R08_compressed.pdf", whereToCheck:"佐久間分校サイト『学校・啓成寮案内パンフレット』ページ（https://www.edu.pref.shizuoka.jp/sakuma-b/about/about.html）の啓成寮案内パンフレットPDF『申請から選考までの流れ』" },
       { type:"exam", key:"ippan", label:"一般選抜（静岡県共通日程）", applyStart:"2027-02-16", applyEnd:"2027-02-18", examDate:"2027-03-03〜04", resultDate:"2027-03-12", cycle:"R9",
         note:"志願変更は2027-02-24〜25（正午締切）。追検査は2027-03-09。合格者発表は3/12正午以降。佐久間分校の一般選抜の面接は2回（個人・集団）。県外居住者は原則『県外生徒特色選抜』で受検（一般選抜との併願不可）。", sourceUrl:"https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/082/226/r9anatahe2_1-11.pdf", whereToCheck:"静岡県教育委員会『令和9年度 公立高校をめざすあなたへⅡ』p.1（一般選抜日程）・p.8（付属資料3）" },
       { type:"exam", key:"tokushoku", label:"県外生徒特色選抜", applyStart:"2027-02-16", applyEnd:"2027-02-18 正午", examDate:"2027-03-03〜04", resultDate:"2027-03-12 正午", exclusive:true, cycle:"R9",
@@ -3010,12 +2972,11 @@ const SCHOOLS = [
     id:"okayama_jonan", name:"岡山県立高梁城南高等学校", pref:"岡山県", quota:"特別入学者選抜・一般入学者選抜",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（県の寮／民間アパート個室の選択制）", examDate:null, resultDate:null, cycle:null,
-        note:"宿舎は2パターン選択制：①県の寮（他校生徒と共同）②民間アパートで個室・自立生活。入寮審査の詳細は未確認。",
-        sourceUrl:"https://www.jonan.okayama-c.ed.jp/wordpress/?page_id=24634", whereToCheck:"学校サイト" },
+        note:"宿舎は2パターン選択制：①県の寮（他校生徒と共同）②民間アパートで個室・自立生活。入居の申込方法・審査・時期は、学校サイトの『全国募集入学者対象施設（寮・マンション）』『全国募集について』ページの本文に記載がなく未確認（2026-12-30時点。掲載の宿舎資料PDFは2023年5月版）。学校（0866-22-2237）へ確認。", sourceUrl:"https://www.jonan.okayama-c.ed.jp/wordpress/?page_id=24634", whereToCheck:"学校サイト『全国募集入学者対象施設（寮・マンション）』ページ、『全国募集について』ページ（https://www.jonan.okayama-c.ed.jp/wordpress/?page_id=15585）" },
       { type:"exam", key:"tokubetsu", label:"特別入学者選抜", applyStart:"2027-01-26", applyEnd:"2027-01-28 正午", examDate:"2027-02-09〜10", resultDate:"2027-03-17", exclusive:true, cycle:"R9",
-        note:"県教委の令和9年度実施大要による。出願は2027-01-26〜1/28（従来データの1/20〜1/22を修正）。学力検査2/9、面接・選択実施検査は2/9・2/10のいずれか1日、選抜結果の通知2/18、合格発表3/17。追検査は2/19（一般入学者選抜を実施しない場合のみ）。志願者情報のWeb入力は2026-12-08開始。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
+        note:"県教委の令和9年度実施大要による。出願は2027-01-26〜1/28。学力検査2/9、面接・選択実施検査は2/9・2/10（いずれか1日の場合あり）、選抜結果の通知2/18、合格発表3/17。特別入学者選抜の追検査（2/19）は一部の学校・科だけで、高梁城南高校は対象に含まれない。志願者情報のWeb入力は2026-12-08開始。全国募集（電気科・デザイン科・環境科学科）で受検する場合は、出願の前に全国募集出願関係書類を1月中旬（予定）に提出する。県内に身元引受人が必要（原則）。提出期間の確定日は県教委の実施要項または学校（0866-22-2237）で確認。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（https://www.pref.okayama.lg.jp/uploaded/life/1054574_10218771_misc.pdf）、『全国募集を利用して岡山県立高校の受検を考えている皆さんへ』PDF（https://www.pref.okayama.lg.jp/uploaded/life/1054588_10218871_misc.pdf）" },
       { type:"exam", key:"ippan", label:"一般入学者選抜", applyStart:"2027-02-24", applyEnd:"2027-02-26 正午", examDate:"2027-03-09〜10", resultDate:"2027-03-17", cycle:"R9",
-        note:"県教委の令和9年度実施大要による。学力検査3/9、面接・実技3/10、合格発表3/17。追検査は3/17。特別入学者選抜で全国募集枠が埋まった科は一般入学者選抜で全国募集を実施しない場合がある。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
+        note:"県教委の令和9年度実施大要による。学力検査3/9、面接・実技3/10、合格発表3/17。追検査は3/17。全国募集は、特別入学者選抜で科の全国募集の募集人員が満たなかった場合に実施され、出願関係書類の提出は1月中旬〜2月上旬（予定）。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
       { type:"exam", key:"niji", label:"第2次募集", examDate:"2027-03-23", cycle:"R9", applyStart:"2027-03-18", applyEnd:"2027-03-19 正午", resultDate:"2027-03-23",
         note:"欠員を生じた学校・科・コースのみ実施（実施校・募集人員は2027-03-17 9:30頃に県高校魅力化推進室HPで公表）。出願は3/18〜3/19（9:00〜16:30、最終日は正午まで。志願者情報等登録は3/17 9:00〜3/19正午）。面接は3/23（9:30集合・志願校）。選抜結果は3/23以降に中学校長を通じて本人に通知（一斉発表ではない）。出願資格は原則、公立高校一般入学者選抜を受検し県内公私立いずれの高校にも合格していない者。なお令和9年度実施要項では、全国募集（県外生枠）としての第2次募集は「実施しない」とされている。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" }
     ],
@@ -3025,13 +2986,12 @@ const SCHOOLS = [
   {
     id:"okayama_katsuyama_hiruzen", name:"岡山県立勝山高等学校蒜山校地", pref:"岡山県", quota:"全国募集",
     steps:[
-      { type:"dorm", key:"dorm", label:"入寮関連（学生寮定員20名・全室個室）", examDate:null, resultDate:null, cycle:null,
-        note:"月〜木夕食は近隣の中四国酪農大学校から配達、朝食・週末は自炊、昼食は弁当注文可。入寮審査の詳細は未確認。",
-        sourceUrl:"https://www.okayama-iju.jp/municipality/13maniwa/2024/07post-63.html", whereToCheck:"岡山県移住サイト、または学校（0867-66-2016）へ電話確認" },
-      { type:"exam", key:"tokubetsu", label:"特別入学者選抜（岡山県共通日程を想定）", applyStart:"2027-01-26", applyEnd:"2027-01-28 正午", examDate:"2027-02-09〜10", resultDate:"2027-03-17", exclusive:true, cycle:"R9",
-        note:"県教委の令和9年度実施大要による。出願は2027-01-26〜1/28（従来データの1/20〜1/22を修正）。学力検査2/9、面接・選択実施検査は2/9・2/10のいずれか1日、選抜結果の通知2/18、合格発表3/17。特別入学者選抜等の合格内定者数が募集定員を満たした場合、一般入学者選抜は実施されず、追検査は2/19。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
-      { type:"exam", key:"ippan", label:"一般入学者選抜（岡山県共通日程を想定）", applyStart:"2027-02-24", applyEnd:"2027-02-26 正午", examDate:"2027-03-09〜10", resultDate:"2027-03-17", cycle:"R9",
-        note:"県教委の令和9年度実施大要による。学力検査3/9、面接・実技3/10、合格発表3/17。ただし蒜山校地は、特別入学者選抜等の合格内定者数が募集定員を満たした場合は一般入学者選抜を実施しない。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
+      { type:"dorm", key:"dorm", label:"入寮事前エントリー（寄宿舎『白雲寮』三座館・白雪館）", examDate:null, resultDate:null, cycle:"R9", applyStart:"2026-10-19", applyEnd:"2026-11-17 正午",
+        note:"令和9年4月の入舎希望者の事前エントリーは、学校サイトのGoogleフォームで2026-10-19〜11-17正午に受け付け、終了している。未エントリーで入寮を希望する場合は、出願前に至急、蒜山校地（0867-66-2016）へ相談。寮は三座館20名・白雪館8名で全室個室。対象は通学が極めて困難な生徒で、希望者が定員を超えると入舎できないことがある。月額は施設費・光熱水費等15,000円、夕食費12,000円（休前日を除く授業日）、昼食費11,000円（希望者のみ）。選考方法・結果通知の時期は学校サイトに記載がない（2026-12-30時点）。", sourceUrl:"https://www.hiruzen.okayama-c.ed.jp/school-life/dormitory/", whereToCheck:"蒜山校地サイト『寄宿舎』ページと、お知らせ『令和9年4月入寮希望者の事前エントリーについて』" },
+      { type:"exam", key:"tokubetsu", label:"特別入学者選抜", applyStart:"2027-01-26", applyEnd:"2027-01-28 正午", examDate:"2027-02-09〜10", resultDate:"2027-03-17", exclusive:true, cycle:"R9",
+        note:"県教委の令和9年度実施大要による。出願は2027-01-26〜1/28。学力検査2/9、面接・選択実施検査は2/9・2/10のいずれか1日、選抜結果の通知2/18、合格発表3/17。特別入学者選抜等の合格内定者数が募集定員を満たした場合、一般入学者選抜は実施されず、追検査は2/19。全国募集で受検する場合は、出願の前に全国募集出願関係書類を1月中旬（予定）に提出する。県内に身元引受人が必要（原則）。提出期間の確定日は県教委の実施要項または蒜山校地（0867-66-2016）で確認。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF、『全国募集を利用して岡山県立高校の受検を考えている皆さんへ』PDF（https://www.pref.okayama.lg.jp/uploaded/life/1054588_10218871_misc.pdf）" },
+      { type:"exam", key:"ippan", label:"一般入学者選抜", applyStart:"2027-02-24", applyEnd:"2027-02-26 正午", examDate:"2027-03-09〜10", resultDate:"2027-03-17", cycle:"R9",
+        note:"県教委の令和9年度実施大要による。学力検査3/9、面接・実技3/10、合格発表3/17、追検査3/17。ただし蒜山校地は、特別入学者選抜等の合格内定者数が募集定員を満たした場合は一般入学者選抜を実施しない。全国募集は、特別入学者選抜で全国募集の募集人員が満たなかった場合に実施され、出願関係書類の提出は1月中旬〜2月上旬（予定）。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" },
       { type:"exam", key:"niji", label:"第2次募集", examDate:"2027-03-23", cycle:"R9", applyStart:"2027-03-18", applyEnd:"2027-03-19 正午", resultDate:"2027-03-23",
         note:"欠員を生じた学校・科・コースのみ実施（実施校・募集人員は2027-03-17 9:30頃に県高校魅力化推進室HPで公表）。出願は3/18〜3/19（9:00〜16:30、最終日は正午まで。志願者情報等登録は3/17 9:00〜3/19正午）。面接は3/23（9:30集合・志願校）。選抜結果は3/23以降に中学校長を通じて本人に通知（一斉発表ではない）。出願資格は原則、公立高校一般入学者選抜を受検し県内公私立いずれの高校にも合格していない者。なお令和9年度実施要項では、全国募集（県外生枠）としての第2次募集は「実施しない」とされている。", sourceUrl:"https://www.pref.okayama.jp/site/255/1044713.html", whereToCheck:"岡山県教委『令和9年度岡山県立高等学校入学者選抜実施大要』PDF（特別入学者選抜・一般入学者選抜・全国募集・第2次募集）" }
     ],
@@ -3042,8 +3002,7 @@ const SCHOOLS = [
     id:"shiga_shigaraki", name:"滋賀県立信楽高等学校", pref:"滋賀県", quota:"全国募集枠（総合学科）",
     steps:[
       { type:"dorm", key:"dorm", label:"住居関連（宿舎『紫香楽ヴィラ』）", examDate:null, resultDate:null, cycle:null,
-        note:"山中の施設。家賃は甲賀市地域支援協議会が支出、光熱費含む。学校まで自転車15分、途中にコンビニ・銀行・病院等あり。入寮審査の詳細は未確認。",
-        sourceUrl:"https://www.city.koka.lg.jp/7679.htm", whereToCheck:"甲賀市サイト" },
+        note:"信楽高等学校地域支援協議会が宿舎『紫香楽ヴィラ』を斡旋する。宿舎の利用料（家賃、朝食付き・光熱水費込み）は協議会が負担し、生活費等の一部として月5,000円を支給。昼食は各自で用意、夕食は希望すれば有料。出願に必要な身元引受人は協議会会長が引き受ける。学校まで自転車15分。入居の審査・申込期限は公表資料に記載がない（2026-12-30時点）。身元引受は出願（1/22・1/25）前に必要な『特別事情による出願許可』の条件のため、早めに信楽高校（0748-82-0167）へ相談。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16956/5426931.pdf", whereToCheck:"滋賀県教委『滋賀県で全国募集を行う高等学校』ページの『信楽高校全国募集枠で入学を希望する皆さんへ』PDF、甲賀市サイト（https://www.city.koka.lg.jp/7679.htm）" },
       { type:"exam", key:"zenkoku", label:"全国募集（学校独自型選抜・中学校長推薦）", applyStart:"2027-01-22", applyEnd:"2027-01-25", examDate:"2027-01-30 13:00", resultDate:"2027-02-04", exclusive:true, cycle:"R9",
         note:"総合学科の学校独自型選抜（40人）のうち全国募集枠5名以内。推薦要件は、他都道府県から志願し信楽地域の伝統産業に関わるセラミックやデザインに強い興味・関心がある者で、3年生の『美術』評定3以上かつ9教科評定合計20以上。出願は1/22（金）・1/25（月）の9:00〜16:00に中学校長を経て高校へ書類提出（Web出願は用いない。郵送は両日必着）。出願日までに滋賀県内の身元引受人を定め『特別事情による出願許可』を受けておく必要がある。他の公立高校との併願不可。検査は1/30（土）13:00〜面接（個人）・作文（1題）で学力検査なし（配点：個人調査報告書600点・面接200点・作文200点）。追検査は2/3（申請は2/1午後3時まで）。2/4に中学校を通じて入学許可予定者通知書を交付（発表に代える）。", sourceUrl:"https://www.pref.shiga.lg.jp/documents/16947/20260907215036.pdf", whereToCheck:"滋賀県教育委員会『令和9年度滋賀県立高等学校入学者選抜要項』Ⅳ第2（p.20-21）、『R9信楽高等学校入学者選抜概要』（https://www.pref.shiga.lg.jp/documents/16956/20261022124208.pdf）" },
       { type:"exam", key:"ippan", label:"一次募集（学校独自型選抜・一般型選抜）", applyStart:"2027-01-28 9:00", applyEnd:"2027-02-09 12:00", examDate:"2027-03-03〜04", resultDate:"2027-03-11", cycle:"R9",
@@ -3063,10 +3022,9 @@ const SCHOOLS = [
         note:"令和9年度宮城県公立高等学校入学者選抜要項（令和8年10月1日版）による。募集定員の外数で実施。出願資格は志願者・保護者が宮城県外に居住し、入学期日までに県内に居住予定で、事前に学校と加美町を訪問・見学等して説明を受けた者（出願は1校1学科）。【手順】①ウェブ出願システムで出願承認申請（全国）と身元引受人の登録：2026-12-01〜2027-02-15 午前11時（身元引受人の確保は町に依頼可。承認後は出願先を変更できない）。②出願（出願先登録・手数料2,200円・志願理由書〈全国募集選抜用〉登録）：2027-02-09〜02-16 午前11時（基本情報の登録は1/18から）。③受験票は2/19 午後3時以降。④学力検査（5教科）3/3、面接は同日の学力検査終了後。⑤追試験3/9（面接等は3/9又は3/10）。⑥合格発表3/15 午後3時（ウェブ出願システム）。", sourceUrl:"https://www.pref.miyagi.jp/documents/62797/r9_sennbatsuyoukou_all_20261001.pdf", whereToCheck:"宮城県教委『令和9年度宮城県公立高等学校入学者選抜要項』（令和8年10月1日版）の事務日程表・Ⅷ全国募集選抜（p.28-32）、『県外からの出願申請等の手引』p.1・p.18" }
     ],
     events:[
-      { date:"2026-11-25〜2027-02-26", label:"1・2年生向け【随時受付中】＜宮城県”ナカコウ”中新田高校＞学校説明・相談会", format:"オンライン", applyUrl:"https://c-mirai.jp/events/e11a4bf7-1510-4a17-918a-b18008b20bf1", note:"期間内に随時・複数日開催" },
-      { date:"2026-08-25〜2026-12-27", label:"随時開催中！＜宮城県”ナカコウ”中新田高校＞オープンスクール", format:"現地", applyUrl:"https://c-mirai.jp/events/1fd13f98-b06f-4b67-b391-a077b444d158", note:"期間内に随時・複数日開催" }
+      { date:"2026-11-25〜2027-02-26", label:"1・2年生向け【随時受付中】＜宮城県”ナカコウ”中新田高校＞学校説明・相談会", format:"オンライン", applyUrl:"https://c-mirai.jp/events/e11a4bf7-1510-4a17-918a-b18008b20bf1", note:"期間内に随時・複数日開催" }
     ],
-    eventsSource:{ url:"https://c-mirai.jp/schools/89", where:"c-mirai.jp イベント一覧（2026-12-25時点で更新）。申込はイベントページから。" }
+    eventsSource:{ url:"https://c-mirai.jp/schools/89", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"akita_yashima", name:"秋田県立矢島高等学校", pref:"秋田県", quota:"全国募集",
@@ -3119,8 +3077,10 @@ const SCHOOLS = [
       { type:"exam", key:"kouki", label:"後期選抜", applyStart:"2027-03-16", applyEnd:"2027-03-17", examDate:"2027-03-23", resultDate:"2027-03-24", cycle:"R9",
         sourceUrl:"https://www.pref.fukushima.lg.jp/site/edu/r9koukounyushi.html", whereToCheck:"福島県教育委員会「令和9年度入学者選抜に関すること」の実施要綱・入学者選抜関係日程／志願先校の募集要項", note:"令和9年度福島県共通日程。出願（WEB出願システム、志願者申請）は3/16 9時〜3/17 14時。学力検査は3/23。合格者発表は3/24 13時。後期選抜は前期・連携型選抜で定員に満たない学校・学科のみ実施。" }
     ],
-    events:[],
-    eventsSource:{ url:"https://c-mirai.jp/schools/ee4fe50e-bd98-4353-b782-46abb18335e4", where:"c-mirai.jp イベント一覧（2026-12-09時点で更新）。申込はイベントページから。" }
+    events:[
+      { date:"2027-02-14", label:"【中2・保護者向け｜オンライン】冬の高校ミニフェス〜「あんなふうに、なりたいかも。」が見つかる1日〜", time:"09:00-11:00", format:"オンライン", applyUrl:"https://c-mirai.jp/events/fcd1a072-ce9d-4273-bcda-6b1c5cf9d01d" }
+    ],
+    eventsSource:{ url:"https://c-mirai.jp/schools/ee4fe50e-bd98-4353-b782-46abb18335e4", where:"c-mirai.jp イベント一覧（2026-12-30時点で更新）。申込はイベントページから。" }
   },
   {
     id:"fukui_katsuyama", name:"福井県立勝山高等学校", pref:"福井県", quota:"全国募集",
